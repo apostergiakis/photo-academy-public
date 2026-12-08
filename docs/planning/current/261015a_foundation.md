@@ -215,7 +215,7 @@ constant-time invite check, `signUp` with the derived email), `sign-in.ts` (`sig
 
 **Base:** `main` (`chore/local-dev-rails` merged as #1)
 
-**Status:** merged — [PR #2](#2)
+**Status:** merged — PR #2
 
 **Acceptance criteria:**
 
@@ -283,7 +283,7 @@ Project basics (auth line); spec §3 and §6 references; DL entry for auth cooki
 
 **Base:** `main` (4.1 and 4.2 merged; tests sign in with the 4.2 sign-up helper)
 
-**Status:** merged — [PR #4](#4)
+**Status:** merged — PR #4
 
 **Acceptance criteria:**
 
@@ -336,7 +336,7 @@ update (`gear_profile`) only; signup trigger `private.handle_new_user()` (`secur
 
 **Base:** `main` (4.2 and 4.3 merged)
 
-**Status:** merged — [PR #6](#6)
+**Status:** merged — PR #6
 
 **Acceptance criteria:**
 
@@ -394,7 +394,7 @@ three swatches), server action with Zod.
 
 **Base:** `main` (4.4 merged)
 
-**Status:** in review — [PR #13](#13)
+**Status:** in review — PR #13
 
 **Acceptance criteria:**
 
@@ -442,7 +442,7 @@ three swatches), server action with Zod.
 
 **Base:** `main`
 
-**Status:** merged — [PR #5](#5) (owner merged before the Android/iOS install
+**Status:** merged — PR #5 (owner merged before the Android/iOS install
 check, which stays open as a post-merge owner item)
 
 **Acceptance criteria:**
@@ -505,7 +505,7 @@ the secret
 
 **Base:** `main` (4.4 merged as #6, 4.5 as #13)
 
-**Status:** in review — [PR #19](#19) (owner hosted steps open)
+**Status:** in review — PR #19 (owner hosted steps open)
 
 **Acceptance criteria:**
 
@@ -566,7 +566,7 @@ relative-link check over `docs/`, `README.md`, `AGENTS.md`, `content/`, an **RLS
 
 **Base:** `main` (4.4 merged as #6)
 
-**Status:** merged — [PR #7](#7)
+**Status:** merged — PR #7
 
 **Acceptance criteria:**
 
@@ -617,7 +617,7 @@ suite with the `e2e` label.
 
 **Base:** `main` (4.5 merged; owner runs 4.9 before 4.7, 2026-10-15)
 
-**Status:** in review — [PR #14](#14)
+**Status:** in review — PR #14
 
 **Acceptance criteria:**
 

@@ -22,7 +22,7 @@ backed by a research brief. It is content work only. Each course runs the
   `content/` (PRD 03, ADR 0007). Images: owner's own photos or self-made diagrams only.
 - Drill titles and device tags match curriculum.md; titles marked `*` need the owner's check before merge.
 - Slugs are permanent once merged (the database references them).
-- Paths per [content-authoring](../../../.agents/skills/content-authoring/SKILL.md): `courses/NN-slug/`,
+- Paths per `content-authoring`: `courses/NN-slug/`,
   `gear/<profile>/tips/<course-slug>/<lesson-slug>.md`; briefs per
   [research/lessons/README.md](../../research/lessons/README.md).
 - **Assumption — course directories.** 4a and 4b become two courses with sequential prefixes, so directories run

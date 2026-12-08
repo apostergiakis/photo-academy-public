@@ -51,7 +51,7 @@ const { savePushSubscription, deletePushSubscription } = await import('@/domains
 
 // A real Chrome PushSubscription.toJSON() shape (the web-push README sample; not a live subscription).
 const P256DH = 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM'
-const AUTH = 'tBHItJI5svbpez7KI4CCXg'
+const AUTH = 'tBHItJI5svbpez7KI4CCXg' // gitleaks:allow (web-push README sample, not a live key)
 const ENDPOINT = 'https://fcm.googleapis.com/fcm/send/dQw4w9WgXcQ:APA91bFixtureNotReal'
 const subJson = (over: Record<string, unknown> = {}) => ({ endpoint: ENDPOINT, expirationTime: null, keys: { p256dh: P256DH, auth: AUTH }, ...over })
 const withKeys = (keys: Record<string, unknown>) => subJson({ keys })

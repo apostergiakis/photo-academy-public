@@ -1328,7 +1328,7 @@ With `npm run dev`:
 
 ```bash
 curl -i http://localhost:3000/api/cron/keepalive
-curl -i -H "Authorization: Bearer local-dev-secret" http://localhost:3000/api/cron/keepalive
+curl -i -H "Authorization: Bearer local-dev-secret" http://localhost:3000/api/cron/keepalive  # gitleaks:allow (local dev placeholder)
 ```
 
 Expected: first → 401; second → 200 `{"ok":true}`.

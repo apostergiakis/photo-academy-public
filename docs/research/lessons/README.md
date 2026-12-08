@@ -5,7 +5,7 @@ One brief per lesson, written by `content-researcher` at step 1 of the
 brief is the content author's only fact source: a claim not in it does not reach a lesson, and the
 `content-reviewer` traces every claim in the lesson back to a row here.
 
-Rules live in [lesson-research](../../../.agents/skills/lesson-research/SKILL.md): source ranking, confidence
+Rules live in `lesson-research`: source ranking, confidence
 levels, the Z30 / phone split, and originality (summarise, at most one quote under 15 words). Lesson text stays
 original ([ADR 0007](../../adr/0007-content-as-markdown-in-repo.md)).
 

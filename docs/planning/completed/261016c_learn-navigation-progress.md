@@ -169,7 +169,7 @@ action input changes.
 **Base:** `main`. It can start now. It conflicts with L8 only on `src/app/(app)/me/page.tsx`: merge
 `origin/main` and keep both sides.
 
-**Status:** in review — [PR #60](#60)
+**Status:** in review — PR #60
 
 **Acceptance criteria:**
 
@@ -242,7 +242,7 @@ crosses a trust boundary (it reads the user's own progress through RLS, like L7)
 
 **Base:** `main` after L7 merges. It needs L7's tables and its footer button, and both rewrite the lesson footer.
 
-**Status:** in review — [PR #63](#63)
+**Status:** in review — PR #63
 
 **Acceptance criteria:**
 
@@ -333,7 +333,7 @@ L7's spec. No existing mockup shows previous and next, so the layout is derived.
 **Base:** `main` after L7 merges. Both edit Learn home; the order avoids a three-way conflict with N2. It can run
 in parallel with N2: merge `origin/main` and keep both sides.
 
-**Status:** in review — [PR #62](#62)
+**Status:** in review — PR #62
 
 **Acceptance criteria:**
 

@@ -568,7 +568,7 @@ excluded.
 
 Per-subtask records live in `docs/planning/records/261019b_notifications/`.
 
-- N0: merged; ADR 0041 accepted by the owner 2026-10-19, [PR 140](#140). [Record](../records/261019b_notifications/N0.md).
+- N0: merged; ADR 0041 accepted by the owner 2026-10-19, PR 140. [Record](../records/261019b_notifications/N0.md).
 - N1: in review. [Record](../records/261019b_notifications/N1.md).
 - N2: in review. [Record](../records/261019b_notifications/N2.md).
 - N3: in review. [Record](../records/261019b_notifications/N3.md).

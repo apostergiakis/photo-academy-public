@@ -70,19 +70,19 @@ flowchart LR
 
 | Agent | Prompt file | Trigger | Required skills | Fallback |
 |---|---|---|---|---|
-| `architect` | [architect.md](../../.claude/agents/architect.md) | Thinking phase for any non-trivial change; a build agent stops on a design question | from Blueprint; `secure-coding` for privacy-touching designs | `self`, disclosed in the planning record |
-| `ui-designer` | [ui-designer.md](../../.claude/agents/ui-designer.md) | Subtask changes anything a user sees | `ui-implementation`; global `impeccable` craft floor if installed | `self`, disclosed; never skip silently |
-| `test-writer` | [test-writer.md](../../.claude/agents/test-writer.md) | Every code subtask (red-first); review asks for a missing test | `rls-testing` for RLS, `e2e-verification` for E2E | `self`, disclosed |
-| `implementer` | [implementer.md](../../.claude/agents/implementer.md) | Application code with a named precedent | `nextjs-supabase-patterns` (server), `ui-implementation` (UI), `react-best-practices`, `secure-coding` at trust boundaries | `self`, disclosed |
-| `supabase-migration-engineer` | [supabase-migration-engineer.md](../../.claude/agents/supabase-migration-engineer.md) | Table, column, policy, function, grant or seed change | `supabase-migrations`, `rls-testing`, `secure-coding` | Stop. Strongest tier; no `self` fallback |
-| `refactoring-specialist` | [refactoring-specialist.md](../../.claude/agents/refactoring-specialist.md) | Behaviour-preserving restructuring | `nextjs-supabase-patterns`, `react-best-practices` for UI | Stop |
-| `content-researcher` | [content-researcher.md](../../.claude/agents/content-researcher.md) | Content step 1, per lesson; a missing fact from the author or reviewer | `lesson-research`, `writing-lint-clean-markdown` | `self`, disclosed |
-| `content-author` | [content-author.md](../../.claude/agents/content-author.md) | Content step 2, once a brief exists | `content-authoring`, `writing-lint-clean-markdown` | `self`, disclosed |
-| `content-reviewer` | [content-reviewer.md](../../.claude/agents/content-reviewer.md) | Content step 3, after every author round | `content-review`, `content-authoring` | `self` only when no independent agent can run; the content is then unreviewed |
-| `code-reviewer` | [code-reviewer.md](../../.claude/agents/code-reviewer.md) | Every diff (step 5) and every docs diff (step 7) | `code-reviewer` plus the build skills the diff touched | `self` only when no independent agent can run; the run is then unreviewed |
-| `security-auditor` | [security-auditor.md](../../.claude/agents/security-auditor.md) | Diff touches a migration, policy, server action, route handler, `src/proxy.ts`, auth, env, signed URLs, R2, uploads, EXIF, user-rendered text or an outbound request | `secure-coding`, plus `rls-testing` / `supabase-migrations` / `nextjs-supabase-patterns` as touched | Stop. Never `self` |
-| `verifier` | [verifier.md](../../.claude/agents/verifier.md) | Review is clean | `e2e-verification` | `self`, disclosed; acceptance ticks then carry the `self` mark |
-| `technical-writer` | [technical-writer.md](../../.claude/agents/technical-writer.md) | **Docs to update** is not `none`; phase-end sweep | `writing-lint-clean-markdown` | `self`, disclosed |
+| `architect` | `architect.md` | Thinking phase for any non-trivial change; a build agent stops on a design question | from Blueprint; `secure-coding` for privacy-touching designs | `self`, disclosed in the planning record |
+| `ui-designer` | `ui-designer.md` | Subtask changes anything a user sees | `ui-implementation`; global `impeccable` craft floor if installed | `self`, disclosed; never skip silently |
+| `test-writer` | `test-writer.md` | Every code subtask (red-first); review asks for a missing test | `rls-testing` for RLS, `e2e-verification` for E2E | `self`, disclosed |
+| `implementer` | `implementer.md` | Application code with a named precedent | `nextjs-supabase-patterns` (server), `ui-implementation` (UI), `react-best-practices`, `secure-coding` at trust boundaries | `self`, disclosed |
+| `supabase-migration-engineer` | `supabase-migration-engineer.md` | Table, column, policy, function, grant or seed change | `supabase-migrations`, `rls-testing`, `secure-coding` | Stop. Strongest tier; no `self` fallback |
+| `refactoring-specialist` | `refactoring-specialist.md` | Behaviour-preserving restructuring | `nextjs-supabase-patterns`, `react-best-practices` for UI | Stop |
+| `content-researcher` | `content-researcher.md` | Content step 1, per lesson; a missing fact from the author or reviewer | `lesson-research`, `writing-lint-clean-markdown` | `self`, disclosed |
+| `content-author` | `content-author.md` | Content step 2, once a brief exists | `content-authoring`, `writing-lint-clean-markdown` | `self`, disclosed |
+| `content-reviewer` | `content-reviewer.md` | Content step 3, after every author round | `content-review`, `content-authoring` | `self` only when no independent agent can run; the content is then unreviewed |
+| `code-reviewer` | `code-reviewer.md` | Every diff (step 5) and every docs diff (step 7) | `code-reviewer` plus the build skills the diff touched | `self` only when no independent agent can run; the run is then unreviewed |
+| `security-auditor` | `security-auditor.md` | Diff touches a migration, policy, server action, route handler, `src/proxy.ts`, auth, env, signed URLs, R2, uploads, EXIF, user-rendered text or an outbound request | `secure-coding`, plus `rls-testing` / `supabase-migrations` / `nextjs-supabase-patterns` as touched | Stop. Never `self` |
+| `verifier` | `verifier.md` | Review is clean | `e2e-verification` | `self`, disclosed; acceptance ticks then carry the `self` mark |
+| `technical-writer` | `technical-writer.md` | **Docs to update** is not `none`; phase-end sweep | `writing-lint-clean-markdown` | `self`, disclosed |
 
 Model tier lives in each agent's frontmatter. The [strongest-tier list](autonomous-execution.md#strongest-tier-only)
 overrides it.
