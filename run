@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+# Dev entry point (ADR 0011). Supabase via the CLI on the host; npm/next/tsc/eslint/vitest in the app container.
+# CI=true runs the Node tools natively on the runner.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+SUPABASE_VERSION=2.121.0
+MARKDOWNLINT_VERSION=0.23.3
+# config.toml reads this for auth.site_url, the port the app is published on.
+export SUPABASE_AUTH_SITE_URL="http://localhost:${APP_PORT:-3000}"
+sb() { npx --yes "supabase@${SUPABASE_VERSION}" "$@"; }
+
+# Run a command where Node lives: natively in CI, otherwise in a one-off app container.
+node_run() {
+  if [ "${CI:-}" = "true" ]; then "$@"; return; fi
+  local tty=(); [ -t 0 ] || tty=(-T)
+  docker compose run --rm --no-deps ${tty[@]+"${tty[@]}"} app sh -c '[ -x node_modules/.bin/next ] || npm ci; exec "$@"' -- "$@"
+}
+
+# Writes .env.local from `supabase status` without printing any value; keeps an existing INVITE_CODE.
+write_env() {
+  local out url anon svc invite
+  out="$(sb status -o env 2>/dev/null)"
+  pick() { printf '%s\n' "$out" | grep "^$1=" | head -n1 | cut -d= -f2- | tr -d '"'; }
+  url="$(pick API_URL)"; anon="$(pick PUBLISHABLE_KEY)"; svc="$(pick SECRET_KEY)"
+  if [ -z "$url" ] || [ -z "$anon" ] || [ -z "$svc" ]; then
+    echo "Could not read Supabase keys from 'supabase status'." >&2; exit 1
+  fi
+  # The app container reaches Supabase through the host; in CI the app runs natively on the runner.
+  if [ "${CI:-}" != "true" ]; then
+    url="${url/127.0.0.1/host.docker.internal}"; url="${url/localhost/host.docker.internal}"
+  fi
+  invite="$(env_value INVITE_CODE)"
+  [ -n "$invite" ] || invite="$(openssl rand -hex 16)"
+  [ "${CI:-}" != "true" ] || echo "::add-mask::$invite" # GitHub Actions masks it in any later log line
+  ( umask 077
+    { echo "SUPABASE_URL=$url"; echo "SUPABASE_PUBLISHABLE_KEY=$anon"; echo "SUPABASE_SECRET_KEY=$svc"
+      echo "INVITE_CODE=$invite"; } > .env.local )
+  chmod 600 .env.local
+}
+
+# Prints one value from .env.local (empty when missing); callers capture it, never echo it.
+env_value() { { grep -s "^$1=" .env.local || true; } | head -n1 | cut -d= -f2-; }
+
+urls() {
+  echo "App:     http://localhost:${APP_PORT:-3000}"
+  echo "Studio:  http://127.0.0.1:54323"
+}
+
+no_tests() { echo "No $1 tests yet — nothing to run."; }
+
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  up)
+    sb status >/dev/null 2>&1 || {
+      # the CLI writes keys to stdout and, when stdout is redirected, to stderr: silence both
+      sb start >/dev/null 2>&1 || { echo "supabase start failed; run: npx supabase@${SUPABASE_VERSION} start" >&2; exit 1; }
+    }
+    write_env
+    [ "${CI:-}" = "true" ] && exit 0 # CI: Playwright's webServer starts the app (playwright.config.ts)
+    docker compose up -d app
+    urls ;;
+  down)
+    docker compose down
+    sb stop ;;
+  init)
+    node_run npm ci
+    sb db reset ;;
+  status)
+    docker compose ps
+    sb status >/dev/null 2>&1 && { echo "Supabase: running"; urls; } || echo "Supabase: stopped" ;;
+  logs) docker compose logs -f "$@" ;;
+  sh) docker compose run --rm --no-deps app bash ;;
+  npm) node_run npm "$@" ;;
+  checks)
+    node_run npm run typecheck
+    node_run npm run lint
+    node_run npm run content:check
+    node_run npm test ;;
+  test) node_run npx vitest run --passWithNoTests "$@" ;;
+  test:db)
+    if [ -d tests/db ]; then node_run npx vitest run -c vitest.db.config.ts "$@"; else no_tests db; fi ;;
+  test:e2e)
+    if [ -d tests/e2e ]; then
+      sb status >/dev/null 2>&1 || { echo "Supabase is not running; run ./run up first" >&2; exit 1; }
+      if [ "${CI:-}" = "true" ]; then INVITE_CODE="$(env_value INVITE_CODE)" npx playwright test "$@"; exit; fi
+      # By name only: the e2e container gets the invite code, never .env.local (it holds the service-role key).
+      INVITE_CODE="$(env_value INVITE_CODE)" docker compose --profile e2e run --rm -e INVITE_CODE e2e npx playwright test "$@"
+    else no_tests e2e; fi ;;
+  db:rls-check)
+    # ADR 0004 gate: fails, naming them, if any table in public has row level security disabled.
+    off="$(docker exec supabase_db_photo-academy psql -U postgres -d postgres -tAc "select string_agg(c.relname, ', ')
+      from pg_class c join pg_namespace n on n.oid = c.relnamespace
+      where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity")"
+    [ -z "$off" ] || { echo "RLS disabled on public table(s): $off" >&2; exit 1; }
+    echo "RLS enabled on every public table." ;;
+  docs:check)
+    node_run npx tsx scripts/check-links.ts
+    node_run npx --yes "markdownlint-cli2@${MARKDOWNLINT_VERSION}" ;;
+  content:image)
+    [ $# -eq 3 ] || { echo "usage: ./run content:image <source-url> <course-slug> <name>" >&2; exit 2; }
+    node_run npm run --silent content:image -- "$@" ;;
+  r2:smoke)
+    # Owner-only check of the real dev bucket; values come from .env.r2.local via docker-compose.yml.
+    [ -f .env.r2.local ] || { echo "Missing .env.r2.local (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET)" >&2; exit 1; }
+    node_run npx tsx --conditions=react-server scripts/r2-smoke.ts ;;
+  db:reset) sb db reset ;;
+  db:migration)
+    [ -n "${1:-}" ] || { echo "usage: ./run db:migration <name>" >&2; exit 2; }
+    sb migration new "$1" ;;
+  db:types)
+    mkdir -p src/lib
+    sb gen types typescript --local > src/lib/database.types.ts ;;
+  *)
+    echo "usage: ./run {up|down|init|status|logs|sh|npm|checks|docs:check|test|test:db|test:e2e|content:image|r2:smoke|db:rls-check|db:reset|db:migration|db:types}" >&2
+    exit 2 ;;
+esac

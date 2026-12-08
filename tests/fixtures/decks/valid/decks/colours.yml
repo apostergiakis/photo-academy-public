@@ -1,0 +1,9 @@
+title: Colours
+kind: prompt
+summary: Hunt for one colour.
+prompts:
+  - key: red
+    text: Find something red
+    phoneText: Find red with your phone
+  - key: deep-blue
+    text: Find deep blue

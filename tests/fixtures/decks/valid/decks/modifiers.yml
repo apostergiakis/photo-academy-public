@@ -1,0 +1,6 @@
+title: Modifiers
+kind: modifier
+summary: Twists on a prompt.
+prompts:
+  - key: low-angle
+    text: Shoot from low down

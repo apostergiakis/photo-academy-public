@@ -1,0 +1,35 @@
+.bar {
+  border-radius: 4px;
+  background: var(--line);
+}
+
+/* Three 4 : 3 frames in the spin wall's grid (spin/[id]/loading.tsx) */
+.frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Past-spin row: 92 px on a phone (text plus the two thumb blocks), 56 px from 768 px */
+.row {
+  height: 92px;
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .frames {
+    gap: 10px;
+  }
+
+  .row {
+    height: 56px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .frames {
+    gap: 12px;
+    max-width: 720px;
+  }
+}

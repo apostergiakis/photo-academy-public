@@ -1,0 +1,73 @@
+title: Find the Lesson in the Wild
+kind: prompt
+summary: One prompt per lesson, to spot what you learned in the world around you.
+source: lessons
+overrides:
+  start-here/holding-steady: Hold steady and take one sharp shot of something still
+  start-here/camera-modes: Shoot one subject in two different camera modes
+  start-here/camera-app: Try one camera app setting you have never used
+  start-here/kit-lenses: Shoot one scene at your widest view, then your longest
+  start-here/phone-lenses: Shoot one scene on each lens or zoom step you have
+  start-here/zoom-vs-walk: Shoot one subject by zooming, then again by walking closer
+  start-here/af-basics: Focus on something close, then something far, in one scene
+  start-here/snapbridge: Take one shot and get it onto your phone
+  start-here/self-review: Take one shot, then review it critically before keeping it
+  composition/subject-and-subtraction: Find one clear subject and remove everything else
+  composition/layering: Find a foreground, middle and background in one frame
+  lenses-and-perspective/wide-angle-distortion: Shoot a tall building or tree from close up with a wide view
+  lenses-and-perspective/subject-background-distance: Put a subject far in front of its background, then shoot
+  light/light-direction: Shoot one subject in front, side and back light
+  light/dynamic-range-and-hdr: Find a scene with very bright and very dark areas
+  exposure-camera/exposure-triangle: Take one photo, then look up its aperture, shutter speed and ISO
+  exposure-camera/aperture-and-dof: Shoot a subject with a soft, blurred background
+  exposure-camera/shutter-speed-and-motion: Shoot something moving, once blurred and once frozen
+  exposure-camera/iso-and-noise: Shoot in dim light and look for grain
+  exposure-camera/a-s-p-modes: Shoot one scene in A, S and P modes
+  exposure-camera/metering-and-compensation: Shoot a bright scene, then adjust its exposure
+  exposure-camera/manual: Set everything yourself and shoot one scene in manual
+  exposure-phone/tap-to-focus: Tap to focus on different parts of one scene
+  exposure-phone/exposure-lock: Lock the exposure, then reframe and shoot
+  exposure-phone/portrait-mode-pitfalls: Use Portrait mode on an object and check its edges
+  exposure-phone/night-mode: Shoot a dim scene with Night mode
+  exposure-phone/macro-mode: Shoot something tiny, up close
+  exposure-phone/live-photo-long-exposure: Shoot something that moves as a Live Photo long exposure
+  motion-and-sharpness/blur-vs-shake: Take one shake-blurred shot and one sharp shot of a scene
+  motion-and-sharpness/burst: Shoot a burst of something moving, then pick the best frame
+  motion-and-sharpness/panning: Pan with something moving past you
+  motion-and-sharpness/getting-sharp-shots: Take three shots of one subject and keep the sharpest
+  colour/colour-harmony: Find two colours that sit well together
+  colour/white-balance: Shoot one scene with two different white balance settings
+  colour/tonal-vs-colour-contrast: Find one scene with tonal contrast and one with colour contrast
+  seeing-and-storytelling/intent: Decide what a photo is about, then shoot it
+  seeing-and-storytelling/working-the-scene: Shoot one scene ten different ways
+  seeing-and-storytelling/juxtaposition-and-odds: Find two things that contrast, or a group of three
+  seeing-and-storytelling/sequences: Shoot three frames that tell a small story
+  editing/workflow-and-culling: Shoot ten frames, then cull to your best two
+  editing/jpeg-vs-raw: Shoot a scene in both JPEG and RAW, if your camera can
+  editing/crop-and-straighten: Shoot a scene you could crop tighter later
+  editing/exposure-and-contrast: Shoot a flat, low-contrast scene to edit later
+  editing/colour-grading: Shoot a scene with a colour mood you could grade later
+  composition/visual-weight: Find the heaviest-looking thing in a scene and decide where it sits
+  composition/fill-the-frame: Get close until your subject fills the whole frame
+  lenses-and-perspective/perspective-and-compression: Make near and far things look squeezed together
+  light/high-key-and-low-key: Shoot one bright, airy scene and one dark, moody one
+  colour/colour-as-subject: Make one colour the star of a shot
+  composition/rule-of-thirds: Find a scene that works with its subject off to one third
+  composition/framing: Find something in the scene that frames your subject
+  composition/leading-lines: Find a line that leads the eye into the scene
+  composition/symmetry-and-patterns: Find a symmetrical scene or a repeating pattern
+  composition/vantage-point: Find a new angle on something you pass every day
+  light/hard-vs-soft-light: Find hard light and soft light, and shoot one of each
+  light/golden-and-blue-hour: Shoot outside at golden hour or blue hour
+  light/shadows: Find a shadow that is as interesting as its subject
+  light/silhouettes: Shoot a subject against a bright sky as a silhouette
+  genres/portrait: Ask someone if you can take their portrait
+  genres/street-ethics: Shoot a street scene where nobody is recognisable
+  genres/street: Shoot a moment of street life and respect anyone in it
+  genres/landscape: Shoot a wide view of the land with something in the foreground
+  genres/hyperfocal-distance: Shoot a landscape with near and far both sharp
+  genres/night: Shoot a lit street or shop window after dark
+  genres/interval-timer-time-lapse: Shoot a time-lapse of clouds or shadows moving
+  genres/close-up: Shoot a leaf or flower from as close as your lens will focus
+  genres/manual-focus-and-peaking: Focus by hand with peaking on, then zoom in to check
+  genres/wildlife-50-250: Shoot a bird or animal without walking toward it

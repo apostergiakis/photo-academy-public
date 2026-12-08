@@ -1,0 +1,154 @@
+/* Guess the technique (design spec B8 §2.2): an inline section in the lightbox details column. Tokens only. */
+.guess {
+  margin: 24px 0 0;
+}
+
+.h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.h2:focus-visible,
+.option input:focus-visible,
+.submit:focus-visible,
+.guess a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.intro {
+  margin: 0 0 8px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.option:has(input:checked) {
+  font-weight: 500;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
+.submit[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.alert svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.alert a,
+.result a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.result {
+  color: var(--fg);
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.verdict svg {
+  flex: none;
+}
+
+.line {
+  margin: 0;
+  padding: 11px 0; /* 44px line: the answer links are tap targets */
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .h2 {
+    font-size: 28px;
+  }
+
+  .option {
+    min-height: 44px;
+  }
+
+  .submit {
+    width: auto;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .submit {
+    width: 100%;
+  }
+}

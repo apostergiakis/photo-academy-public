@@ -1,0 +1,6 @@
+title: Find it
+kind: prompt
+summary: One prompt per lesson.
+source: lessons
+overrides:
+  alpha/second: Spot the second one

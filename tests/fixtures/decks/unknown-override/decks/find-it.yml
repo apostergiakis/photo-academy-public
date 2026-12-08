@@ -1,0 +1,6 @@
+title: Find it
+kind: prompt
+summary: x
+source: lessons
+overrides:
+  alpha/nope: Nope

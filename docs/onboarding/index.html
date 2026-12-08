@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Academy onboarding</title>
+<meta name="description" content="Everything a new contributor needs to understand, run, change and eventually own Photo Academy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --muted: #5c5c5c;
+    --line: #e2e2e2;
+    --panel: #f6f6f6;
+    --code: #f1f1f1;
+    --accent: #111111;
+    --link: #111111;
+    --ok: #1d6b35;
+    --warn: #8a4b00;
+    --plan: #5c5c5c;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d0d;
+      --fg: #f2f2f2;
+      --muted: #a3a3a3;
+      --line: #2e2e2e;
+      --panel: #171717;
+      --code: #1d1d1d;
+      --accent: #f2f2f2;
+      --link: #f2f2f2;
+      --ok: #7fd49a;
+      --warn: #f0b46a;
+      --plan: #a3a3a3;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.15; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0 0 .4rem; }
+  h1 em, h2 em { font-style: italic; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin: 0 0 .8rem; padding-top: .4rem; }
+  h3 { font-size: 1.45rem; margin: 1.8rem 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+  li { margin: .2rem 0; }
+  code { font: .88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code); padding: .9rem 1rem; border-radius: 6px; overflow-x: auto; margin: 0 0 1rem; }
+  pre code { background: none; padding: 0; overflow-wrap: normal; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; font-size: .94rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
+  .table-wrap table { margin: 0; min-width: 560px; }
+
+  /* Layout: sidebar contents on laptop, sticky collapsible bar on phone */
+  .layout { display: grid; grid-template-columns: 1fr; max-width: 1180px; margin: 0 auto; }
+  .toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0 16px; }
+  .toc summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc nav { padding: 0 0 12px; max-height: 70vh; overflow-y: auto; }
+  .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding: 6px 0; text-decoration: none; color: var(--muted); font-size: .93rem; }
+  .toc a:hover { color: var(--fg); text-decoration: underline; }
+  main { padding: 24px 16px 80px; min-width: 0; }
+  section { padding: 2.2rem 0 1.4rem; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 46rem; }
+  .next { margin-top: 1.2rem; padding: .7rem .9rem; border-left: 3px solid var(--accent); background: var(--panel); font-size: .94rem; }
+  .next strong { font-weight: 600; }
+  .note { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 6px; margin: 0 0 1rem; display: flex; gap: .7rem; align-items: flex-start; }
+  .note svg { flex: none; margin-top: .2rem; }
+  .owner { border-color: var(--warn); }
+  .owner svg { color: var(--warn); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .tag.ok { color: var(--ok); }
+  .tag.wip { color: var(--warn); }
+  .tag.plan { color: var(--plan); }
+  .tag.own { color: var(--warn); }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 1.2rem; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; background: var(--bg); }
+  .card h3 { margin-top: 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+  /* Box diagrams */
+  .flow { display: flex; flex-direction: column; gap: 8px; margin: 0 0 1.2rem; }
+  .flow .step { border: 1px solid var(--fg); border-radius: 6px; padding: .6rem .8rem; background: var(--bg); }
+  .flow .step small { display: block; color: var(--muted); font-size: .84rem; }
+  .flow .arrow { text-align: center; color: var(--muted); line-height: 1; font-size: 1.1rem; }
+  .ctx { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0 0 1rem; }
+  .ctx .box { border: 1px solid var(--fg); border-radius: 6px; padding: .7rem .9rem; }
+  .ctx .box h4 { margin: 0 0 .3rem; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.3rem; }
+  .ctx .box p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .band { border: 1px dashed var(--muted); border-radius: 6px; padding: .6rem .9rem; margin: 0 0 10px; font-size: .92rem; }
+  .pipeline { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 1.2rem; counter-reset: p; }
+  .pipeline div { border: 1px solid var(--fg); border-radius: 6px; padding: .55rem .8rem; }
+  .pipeline div b { font-weight: 600; }
+  .pipeline div span { color: var(--muted); font-size: .88rem; display: block; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding-left: 1.7rem; position: relative; margin: .45rem 0; }
+  .checklist li::before { content: ""; position: absolute; left: 0; top: .3rem; width: 1rem; height: 1rem; border: 1.5px solid var(--fg); border-radius: 3px; }
+  footer { color: var(--muted); font-size: .88rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+
+  @media (min-width: 720px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+    .ctx { grid-template-columns: 1fr 1fr; }
+    .flow { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+    .flow .step { flex: 1 1 150px; }
+    .flow .arrow { align-self: center; }
+    .pipeline { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: 250px 1fr; gap: 40px; padding: 0 24px; }
+    .toc { position: sticky; top: 0; align-self: start; height: 100vh; border-bottom: 0; border-right: 1px solid var(--line); padding: 24px 16px 24px 0; overflow-y: auto; }
+    .toc summary { pointer-events: none; padding-top: 0; }
+    .toc summary .chev { display: none; }
+    .toc nav { max-height: none; }
+    main { padding: 40px 0 120px; }
+    html { scroll-padding-top: 16px; }
+  }
+  @media print {
+    .toc { display: none; }
+    .layout { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<details class="toc" id="toc">
+  <summary>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    Contents
+  </summary>
+  <nav aria-label="Contents">
+    <ol>
+      <li><a href="#what">1. What Photo Academy is</a></li>
+      <li><a href="#features">2. Feature tour by PRD</a></li>
+      <li><a href="#architecture">3. Architecture</a></li>
+      <li><a href="#ddd">4. Domain-driven design</a></li>
+      <li><a href="#data">5. Data and privacy</a></li>
+      <li><a href="#local">6. Running locally</a></li>
+      <li><a href="#testing">7. Testing strategy</a></li>
+      <li><a href="#deploy">8. Deploying and operations</a></li>
+      <li><a href="#docs">9. Documentation map</a></li>
+      <li><a href="#ai">10. How we work with AI agents</a></li>
+      <li><a href="#git">11. Git and PR conventions</a></li>
+      <li><a href="#rules">12. Code rules cheat sheet</a></li>
+      <li><a href="#first-week">13. Your first week</a></li>
+      <li><a href="#faq">14. Glossary and FAQ</a></li>
+    </ol>
+  </nav>
+</details>
+
+<main id="main">
+
+<header>
+  <h1>Photo Academy, <em>from the inside</em></h1>
+  <p class="lede">A guide for a new contributor, and for whoever eventually owns the project. It explains what the app does, how it is built, run, tested and deployed, and how work moves from an idea to a merged pull request with AI agents. Every claim links to the repo file that owns it. When this guide and that file disagree, the file wins.</p>
+  <p class="lede">Status in this guide is as of 2026-10-17. For the live picture, check <code>git log</code>, open pull requests and <a href="../planning/">docs/planning/</a>.</p>
+</header>
+
+<!-- 1 -->
+<section id="what" aria-labelledby="what-h">
+  <h2 id="what-h">1. What Photo Academy is</h2>
+  <p>Photo Academy teaches photography by getting learners outside to shoot. Short lessons on composition, light and exposure each end in a shooting assignment. The learner posts photos (Shots) to a wall they can revisit later. A challenge wheel (Spin) and shared Boards make quick practice playful and social.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Who it is for</h3>
+      <ul>
+        <li>The owner, a total beginner with a <strong>Nikon Z30</strong> and the <strong>16-50</strong> and <strong>50-250</strong> lenses.</li>
+        <li>4 or 5 friends, some shooting only on a <strong>phone</strong>.</li>
+        <li>They study on a laptop at home, then shoot outdoors and upload from a phone. Camera photos reach the phone through Nikon SnapBridge.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What it is not</h3>
+      <ul>
+        <li>Private and non-commercial. Free hosting tiers throughout.</li>
+        <li>Not a public photo feed: Shots are private by default.</li>
+        <li>No email of any kind: sign-up uses a username, a password and an invite code.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Product principles</h3>
+  <ol>
+    <li><strong>Get them outside:</strong> every screen should make the next shooting task obvious.</li>
+    <li><strong>Photos first:</strong> the UI never competes with the learner's images.</li>
+    <li><strong>Private by default:</strong> nothing personal is shared without a deliberate tap.</li>
+    <li><strong>Works for any camera:</strong> phone users are never second-class.</li>
+    <li><strong>Progress you can see:</strong> past Shots and completed assignments stay easy to revisit.</li>
+  </ol>
+  <p>Accessibility target: WCAG 2.2 AA. Visual direction: "C1 Editorial", a calm photography magazine look, black and white by default.</p>
+
+  <p class="next"><strong>Where to look next:</strong> <a href="../../PRODUCT.md">PRODUCT.md</a> (users, principles, positioning) and the <a href="../superpowers/specs/2026-10-15-photo-academy-design.md">design spec</a> (decisions log, data model, upload flow, screens, phases).</p>
+</section>
+
+<!-- 2 -->
+<section id="features" aria-labelledby="features-h">
+  <h2 id="features-h">2. Feature tour by PRD</h2>
+  <p>The product is built in seven phases, one PRD each. Each PRD becomes one or more Task Blueprints, and each Blueprint subtask becomes one pull request. Subtask ids (L5, S4, E1…) appear in branch names, PR titles and commit subjects.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>PRD</th><th>Status</th><th>What is in place</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../prd/01-foundation.md">01 Foundation</a></td><td><span class="tag ok">Shipped</span></td><td>Subtasks 4.1–4.9 merged; owner production checks still open (see <a href="#deploy">section 8</a>)</td></tr>
+      <tr><td><a href="../prd/02-learn.md">02 Learn</a></td><td><span class="tag ok">Shipped</span></td><td>L1–L9 merged; L9 (E2E) closed the PRD. N1–N3, U1 and U2 followed. Owner field test pending</td></tr>
+      <tr><td><a href="../prd/03-content.md">03 Content</a></td><td><span class="tag ok">Built</span></td><td>All 12 courses merged; lesson visuals V1–V4, photo retrofits R0–R4 and the VE E2E merged. Owner field tests run in batches</td></tr>
+      <tr><td><a href="../prd/04-spin.md">04 Spin</a></td><td><span class="tag ok">Built</span></td><td>S1–S10 merged; S10 (E2E) closed the PRD. Owner field test pending</td></tr>
+      <tr><td><a href="../prd/05-boards.md">05 Boards</a></td><td><span class="tag ok">Built</span></td><td>B1–B10 merged; B10 (E2E) closed the PRD. Owner demo pending</td></tr>
+      <tr><td><a href="../prd/06-community.md">06 Community</a></td><td><span class="tag ok">Built</span></td><td>E1–E7 merged; E6 (E2E) closed the PRD. Owner demo pending</td></tr>
+      <tr><td><a href="../prd/07-progress.md">07 Progress</a></td><td><span class="tag ok">Built</span></td><td>P1–P6 merged; P6 (E2E) closed the PRD. Owner demo pending</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>01 Foundation</h3>
+  <p>A deployed, installable, empty-but-working app.</p>
+  <ul>
+    <li><strong>Sign up and log in</strong> at <code>/login</code> and <code>/login?mode=create</code>: username, password (at least 10 characters) and invite code.</li>
+    <li><strong>Gear profile</strong> on <code>/me</code>: <code>nikon-z30</code>, <code>phone</code>, or Show all lessons.</li>
+    <li><strong>Appearance</strong> on <code>/me</code>: accent Ink, Vermilion or Cobalt; scheme System, Light or Dark. Stored on the profile, so laptop and phone match.</li>
+    <li><strong>Installable PWA</strong> with a navigation-only service worker and an <code>/offline</code> page.</li>
+    <li><strong>App shell:</strong> sidebar on laptop (1024 px and up), bottom tabs with a centre Post-shot button on phone.</li>
+    <li><strong>Keep-alive cron</strong> so the Supabase Free project does not pause.</li>
+  </ul>
+
+  <h3>02 Learn</h3>
+  <ul>
+    <li><strong>Catalog:</strong> <code>/learn</code> (courses with progress), <code>/learn/[course]</code>, <code>/learn/[course]/[lesson]</code>, <code>/learn/[course]/assignments/[assignment]</code>.</li>
+    <li><strong>Lessons</strong> with an "On your &lt;gear&gt;" tip box. Camera-only lessons hide for phone users, with a note saying how many are hidden.</li>
+    <li><strong>Drills, checkpoints and capstones:</strong> brief, hard mode, three self-check questions, and frame slots that fill with the learner's Shots.</li>
+    <li><strong>Uploads (L4, L5):</strong> the upload sheet opens with <code>?post</code>, works offline and queues until there is signal.</li>
+    <li><strong>Walls and lightbox (L6):</strong> assignment and lesson walls; the lightbox shows EXIF.</li>
+    <li><strong>Progress (L7):</strong> Mark as read on a lesson; an assignment completes automatically once its required number of Shots is posted; Up next card in the sidebar and Continue on Learn home.</li>
+    <li><strong>My shots (L8):</strong> archive with filters, delete, and the storage quota.</li>
+    <li><strong>Navigation (N1–N3):</strong> Show all lessons clears the gear filter; lesson Next and Previous, read ticks and resume; private lesson Bookmarks.</li>
+    <li><strong>UX follow-ups:</strong> U1 made Learn list rows fully tappable; U2 "practise first" ends each lesson with its drill, so a learner cannot skip a drill by accident.</li>
+  </ul>
+
+  <h3>03 Content</h3>
+  <ul>
+    <li><strong>12 courses</strong> in <code>content/courses/</code>: 00 Start Here, 01 Composition, 02 Lenses and Perspective, 03 Light, 04 Exposure (camera), 05 Exposure (phone), 06 Motion and Sharpness, 07 Colour, 08 Seeing and Storytelling, 09 Genres, 10 Editing, 11 Final Project. The <a href="../curriculum.md">curriculum</a> numbers them 0–10 with 4a and 4b for the two exposure tracks.</li>
+    <li>Every lesson traces its facts to a research brief in <a href="../research/lessons/">docs/research/lessons/</a>.</li>
+    <li><strong>The visuals system:</strong>
+      <ul>
+        <li><em>Figures</em>: photos and self-made SVG diagrams declared in a lesson's <code>figures</code> frontmatter, each with a Credit; free-licence photos are self-hosted under <code>public/lessons/</code> (<a href="../adr/0023-lesson-images-free-licence.md">ADR 0023</a>).</li>
+        <li><em>Embeds</em>: fenced blocks in lesson Markdown that render a server-side diagram or an interactive Demo (aperture and depth of field, shutter speed, exposure triangle, composition grid).</li>
+        <li>Computed reading time and GFM tables.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>04 Spin</h3>
+  <ul>
+    <li><span class="tag ok">Shipped</span> <code>/spin</code>: pick decks, draw a Prompt, optionally "Add a twist" (a Modifier) and a timer. <strong>Shoot this</strong> saves the Spin. Past spins at <code>/spin/[id]</code>.</li>
+    <li><span class="tag ok">Shipped</span> 11 built-in deck files as YAML in <code>content/decks/</code> (9 prompt decks, 2 Twist decks), including <em>Find the Lesson in the Wild</em>, generated from the curriculum.</li>
+    <li><span class="tag ok">Shipped</span> Home zone on <code>/me</code> (S8): a saved IANA timezone, never GPS.</li>
+    <li><span class="tag ok">Shipped</span> Golden/blue hour card (S9), from the Home zone.</li>
+    <li><span class="tag ok">Shipped</span> Shots posted to a Spin and a spin wall (S5), own decks with create, edit, delete and copy (S6), an offline deck pack and offline spins (S7), and the Spin E2E (S10).</li>
+  </ul>
+
+  <h3>05 Boards</h3>
+  <ul>
+    <li><span class="tag ok">Shipped</span> Shared challenges with friends: create a Board, join with an invite code, one target for everyone or a target per member, and a shared board wall (B1–B6).</li>
+    <li><span class="tag ok">Shipped</span> The templates Photo Bingo (B7), Blind Swap (B5) and Weekly Board with Extra Credit (B9), plus Guess the Technique (B8), and the Boards E2E (B10).</li>
+    <li><span class="tag ok">Built</span> Friends and Board invites, in <a href="../planning/completed/261017c_friends.md">the Friends Blueprint</a>.</li>
+  </ul>
+  <h3>09 Notifications</h3>
+  <ul>
+    <li><span class="tag ok">Built</span> Web Push and an in-app list for friend requests, Board invites and new Board Shots, with per-kind switches and a Board mute, in <a href="../planning/current/261019b_notifications.md">the Notifications Blueprint</a>. The owner's iPhone field test is pending.</li>
+  </ul>
+  <p>The Boards Blueprint is at <a href="../planning/completed/261016g_boards.md">docs/planning/completed/261016g_boards.md</a>.</p>
+
+  <h3>06 Community</h3>
+  <ul>
+    <li><span class="tag ok">Shipped</span> A share toggle on your own Shots (E1) and a "Share by default" setting on Me (E2).</li>
+    <li><span class="tag ok">Shipped</span> Everyone tab with device filter and reports (E3), admin review (E4), owner-only Reactions with no counts and no names (E5), a "Recently shared" strip on Learn home (E7), and the Community E2E (E6).</li>
+  </ul>
+
+  <h3>07 Progress</h3>
+  <ul>
+    <li><span class="tag ok">Shipped</span> P1 tables, P2 Self-critique in the lightbox (owner-only, up to 280 characters), P3 Before/after pairs.</li>
+    <li><span class="tag ok">Shipped</span> "A year ago" card and Reshoot (P4), Rhythm dots on My shots (P5), and the Progress E2E and copy review (P6).</li>
+    <li>Copy rule: no streaks, no loss framing, no comparison with other users.</li>
+  </ul>
+
+  <h3>08 Admin</h3>
+  <ul>
+    <li><span class="tag ok">Built</span> User management for the admin at <code>/admin/users</code>: list, create, reset password, rename, disable and enable, and delete an account with its photos, in <a href="../planning/completed/261019a_admin-users.md">the Admin users Blueprint</a> and <a href="../prd/08-admin.md">PRD 8</a>.</li>
+  </ul>
+
+  <p class="next"><strong>Where to look next:</strong> the PRDs in <a href="../prd/">docs/prd/</a>, the Blueprints in <a href="../planning/">docs/planning/</a>, the approved <a href="../design/mockups/">mockups</a> (open them in a browser) and the per-screen <a href="../design/specs/">design specs</a>.</p>
+</section>
+
+<!-- 3 -->
+<section id="architecture" aria-labelledby="arch-h">
+  <h2 id="arch-h">3. Architecture</h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Piece</th><th>Choice</th><th>Why (ADR)</th></tr></thead>
+    <tbody>
+      <tr><td>App</td><td>Next.js 16 App Router, React 19, TypeScript strict, one PWA codebase for phone and desktop</td><td><a href="../adr/0002-pwa-single-codebase.md">0002</a>, <a href="../adr/0003-nextjs-on-vercel-hobby.md">0003</a></td></tr>
+      <tr><td>Request interception</td><td><code>src/proxy.ts</code> exporting <code>proxy</code> (Next.js 16 name; not <code>middleware.ts</code>). It refreshes the session and redirects; it is not the authorisation check</td><td><a href="../../AGENTS.md">AGENTS.md</a></td></tr>
+      <tr><td>Database and auth</td><td>Supabase: Postgres with Row Level Security on every table; Auth with username and password, invite-code sign-up, no email</td><td><a href="../adr/0004-supabase-auth-postgres-rls.md">0004</a>, <a href="../adr/0018-username-password-invite.md">0018</a>, <a href="../adr/0019-server-only-sign-up.md">0019</a></td></tr>
+      <tr><td>Photos</td><td>Cloudflare R2, private bucket, short-lived signed URLs</td><td><a href="../adr/0005-cloudflare-r2-for-photos.md">0005</a>, <a href="../adr/0020-upload-and-storage-contract.md">0020</a></td></tr>
+      <tr><td>Hosting</td><td>Vercel Hobby, Node 22 (container, <code>engines</code>, CI and Vercel)</td><td><a href="../adr/0003-nextjs-on-vercel-hobby.md">0003</a></td></tr>
+      <tr><td>Content</td><td>Markdown and YAML in <code>content/</code>, validated with Zod</td><td><a href="../adr/0007-content-as-markdown-in-repo.md">0007</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Request flow</h3>
+  <p>What happens when a signed-in learner opens a lesson page.</p>
+  <div class="flow" role="img" aria-label="Request flow: browser to proxy to app layout to thin route to context public API to Supabase with RLS, and R2 via signed URLs">
+    <div class="step">Browser (PWA)<small>phone or laptop</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step"><code>src/proxy.ts</code><small>refresh session cookie; redirect to <code>/login</code> if signed out</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step"><code>(app)/layout.tsx</code><small>real auth check via <code>getUser()</code></small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">Thin route in <code>src/app/</code><small>calls one context's <code>index.ts</code></small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step"><code>server/</code> query<small>publishable key + the user's JWT</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">Postgres<small>RLS decides which rows come back</small></div>
+  </div>
+  <p>Images never pass through the app. The server signs a GET URL only for Shots that the RLS query returned, and the browser fetches the image straight from R2. The admin (secret-key) client has a short list of recorded uses (sign-up, admin account management, push dispatch): see rule R9 in <a href="../../.agents/skills/secure-coding/SKILL.md">secure-coding</a> and <a href="../adr/0019-server-only-sign-up.md">ADR 0019</a>.</p>
+
+  <h3>Upload flow</h3>
+  <div class="flow" role="img" aria-label="Upload flow: pick, EXIF whitelist, resize to JPEG, IndexedDB queue, sign, PUT to R2, confirm">
+    <div class="step">1. Pick files<small>input limit 20 MB</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">2. Read EXIF whitelist<small>GPS never read into the row</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">3. Resize in browser<small>1600 px + 400 px thumb, JPEG</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">4. IndexedDB queue<small>survives no signal</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">5. Sign<small><code>POST /api/uploads</code> issues ids + signed PUT URLs</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">6. PUT to R2<small>full and thumb</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">7. Confirm<small><code>POST /api/uploads/confirm</code>: HEAD both, <code>create_shot</code>, progress</small></div>
+  </div>
+  <ul>
+    <li><strong>JPEG everywhere:</strong> iPhone Safari cannot encode WebP, so the output format is JPEG (<a href="../adr/0021-jpeg-upload-output.md">ADR 0021</a>, superseding the format in <a href="../adr/0006-client-side-image-processing.md">ADR 0006</a>).</li>
+    <li><strong>No metadata in the stored file:</strong> the re-encoded image carries no EXIF; only the whitelisted fields (time, device type, aperture, shutter, ISO, focal length, lens) reach the database.</li>
+    <li><strong>Server-issued ids:</strong> a Shot can only be created under an <code>upload_grants</code> row the user holds; at most 60 grants per hour, 2,000 Shots per user, 10 links per Shot, all enforced by database triggers.</li>
+    <li><strong>Offline queue:</strong> the flush runs in the page, not the service worker. It starts on <code>online</code>, when the page becomes visible, after each enqueue and on a backoff timer; a Web Lock stops two tabs flushing together. There is no Background Sync, so a closed app uploads on next open.</li>
+    <li><strong>Progress at confirm:</strong> the confirm route asks shots for link counts and passes them to learning, which records sticky completion (<a href="../ai-methodology/decision-log.md">DL-0013</a>).</li>
+  </ul>
+
+  <h3>Content as code</h3>
+  <div class="flow" role="img" aria-label="Content pipeline: Markdown and YAML files, Zod schemas, loader, check at build, rendered at runtime">
+    <div class="step"><code>content/</code><small>courses, lessons, assignments, gear tips, decks</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">Zod schemas<small>frontmatter and YAML</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step"><code>loadCatalog()</code><small>learning/server/catalog.ts; cross-refs and slugs</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">Content check<small><code>./run checks</code> and <code>prebuild</code> fail on a broken reference</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">Runtime render<small>react-markdown, raw HTML off (DL-0012)</small></div>
+  </div>
+  <p>Content is read at runtime, so <code>next.config.ts</code> lists <code>content/</code> in <code>outputFileTracingIncludes</code> for the routes that read it. The content check also verifies every lesson figure exists under <code>public/lessons/</code> with its declared size.</p>
+
+  <p class="next"><strong>Where to look next:</strong> <a href="../engineering/architecture.md">architecture.md</a> (system diagram, key flows), <a href="../../src/domains/shots/README.md">shots README</a> (upload client), <a href="../adr/0020-upload-and-storage-contract.md">ADR 0020</a> (upload contract).</p>
+</section>
+
+<!-- 4 -->
+<section id="ddd" aria-labelledby="ddd-h">
+  <h2 id="ddd-h">4. Domain-driven design</h2>
+  <p>"DDD-light": four bounded contexts, code grouped by context (<a href="../adr/0014-ddd-light-bounded-contexts.md">ADR 0014</a>). No repository class per table; Supabase queries live in <code>server/</code>.</p>
+
+  <h3>Context map</h3>
+  <div class="band"><strong>Routes</strong> <code>src/app/</code> stay thin. A route may compose several contexts, for example the upload confirm route calls shots, then learning.</div>
+  <div class="ctx">
+    <div class="box"><h4>identity</h4><p>Accounts, sign-up and sign-in, profiles, Gear profile, appearance, Home zone</p></div>
+    <div class="box"><h4>learning</h4><p>Content catalog (courses, lessons, assignments, gear tips), lesson progress, completion, Bookmarks</p></div>
+    <div class="box"><h4>shots</h4><p>Upload, storage, walls, lightbox, My shots, sharing, Self-critique, Before/after pairs (DL-0024)</p></div>
+    <div class="box"><h4>challenges</h4><p>Decks, Prompts, Spins; Boards next</p></div>
+  </div>
+  <div class="band"><strong>Shared kernel</strong> <code>src/lib/</code>: env, Supabase client factories, generated DB types, small helpers. It never imports a context (<a href="../adr/0016-shared-kernel-src-lib.md">ADR 0016</a>).</div>
+  <p>Contexts talk only through each other's <code>index.ts</code>. Example: <code>/spin/[id]</code> uses <code>Breadcrumbs</code> and <code>loadCatalog</code> from <code>@/domains/learning</code>, never a learning internal file.</p>
+
+  <h3>Layers inside a context</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Folder</th><th>Holds</th><th>May import</th></tr></thead>
+    <tbody>
+      <tr><td><code>domain/</code></td><td>Pure types and rules; fully unit-tested</td><td>Nothing from <code>next/*</code>, Supabase or React</td></tr>
+      <tr><td><code>server/</code></td><td>Server actions, route helpers, Supabase queries</td><td>Its own <code>domain/</code>, <code>src/lib/</code>, other contexts' <code>index.ts</code></td></tr>
+      <tr><td><code>ui/</code></td><td>React components</td><td>Client components never import <code>server/</code></td></tr>
+      <tr><td><code>client/</code> (shots)</td><td>Browser-only upload pipeline</td><td>Browser APIs</td></tr>
+      <tr><td><code>index.ts</code></td><td>The public API of the context</td><td>The only thing others import</td></tr>
+      <tr><td><code>README.md</code></td><td>Purpose, exports, owned tables, rules</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Ubiquitous language</h3>
+  <p>Names in code, database, UI and docs match the <a href="../engineering/glossary.md">glossary</a> exactly. Say <strong>Shot</strong>, not photo; <strong>Board</strong>, not group; <strong>Drill</strong>, <strong>Checkpoint</strong>, <strong>Capstone</strong> for the three kinds of Assignment; <strong>Twist</strong> is the user-facing name for a Modifier.</p>
+
+  <p class="next"><strong>Where to look next:</strong> the context READMEs: <a href="../../src/domains/identity/README.md">identity</a>, <a href="../../src/domains/learning/README.md">learning</a>, <a href="../../src/domains/shots/README.md">shots</a>, <a href="../../src/domains/challenges/README.md">challenges</a>; and <a href="../engineering/practices.md">practices.md</a>.</p>
+</section>
+
+<!-- 5 -->
+<section id="data" aria-labelledby="data-h">
+  <h2 id="data-h">5. Data and privacy</h2>
+
+  <div class="note">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <div><strong>Privacy lives in RLS, and only there.</strong> Every table in <code>public</code> has Row Level Security on and a policy per allowed operation. App code never filters rows for access control. CI fails if any public table has RLS off (<code>./run db:rls-check</code>).</div>
+  </div>
+
+  <h3>Schema at a glance</h3>
+  <p>23 tables, all in <code>public</code>, all with RLS. The entity-relationship diagram and every column, policy,
+     grant, trigger and function are in <a href="../engineering/data-model.md">data-model.md</a>; the generated types
+     are in <code>src/lib/database.types.ts</code>. Content (courses, lessons, assignments, built-in decks) is files in
+     <code>content/</code>, not rows.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Context</th><th>Table</th><th>What it holds</th><th>Who can read it</th></tr></thead>
+    <tbody>
+      <tr><td>identity</td><td><code>profiles</code></td><td>One row per account: gear, theme, Home zone, sharing default, admin flag</td><td>Owner only</td></tr>
+      <tr><td>learning</td><td><code>lesson_progress</code>, <code>assignment_progress</code></td><td>Lessons marked read and Assignments completed; completion is sticky</td><td>Owner only</td></tr>
+      <tr><td>learning</td><td><code>lesson_bookmarks</code></td><td>Lessons saved to return to</td><td>Owner only</td></tr>
+      <tr><td>shots</td><td><code>upload_grants</code></td><td>Server-issued Shot ids; gates the Shot insert and the hourly upload limit</td><td>Owner only</td></tr>
+      <tr><td>shots</td><td><code>shots</code></td><td>One row per Shot with the EXIF whitelist; no GPS and no storage keys</td><td>Owner; any member while shared and not hidden; members of a Board it is linked to; admins (shared Shots only)</td></tr>
+      <tr><td>shots</td><td><code>shot_links</code></td><td>Links a Shot to an Assignment, a spin or a Board (and its Bingo cell)</td><td>Whoever can read the Shot</td></tr>
+      <tr><td>shots</td><td><code>shot_notes</code>, <code>shot_pairs</code></td><td>Self-critiques and Before/after pairs</td><td>Owner only, even when the Shot is shared</td></tr>
+      <tr><td>shots</td><td><code>reports</code></td><td>A member flagging an Everyone Shot; hides it at once</td><td>Admins only, while the Shot is shared</td></tr>
+      <tr><td>shots</td><td><code>reactions</code></td><td>Fixed-prompt feedback on an Everyone Shot</td><td>The reactor and the Shot's owner</td></tr>
+      <tr><td>challenges</td><td><code>decks</code>, <code>prompts</code></td><td>A user's own decks and their Prompts</td><td>Deck owner only</td></tr>
+      <tr><td>challenges</td><td><code>spins</code></td><td>One immutable row per spin</td><td>Owner only</td></tr>
+      <tr><td>challenges</td><td><code>boards</code>, <code>board_members</code>, <code>board_cells</code></td><td>Boards, who is on them, and Bingo cells</td><td>Board members</td></tr>
+      <tr><td>identity</td><td><code>friendships</code></td><td>One row per pair of members; RLS on with no policies, reached only through RPCs</td><td>Nobody directly; each member sees their own friends and requests through the RPCs</td></tr>
+      <tr><td>challenges</td><td><code>board_codes</code></td><td>The join secret, in its own table so members cannot read it</td><td>Board owner only</td></tr>
+      <tr><td>challenges</td><td><code>board_prompts</code></td><td>The Board's Prompt pool, snapshotted once when the Board is made</td><td>Board members</td></tr>
+      <tr><td>challenges</td><td><code>board_swaps</code></td><td>Who spins for whom in a Blind Swap, written once at the start</td><td>Only the spinner, their own row</td></tr>
+      <tr><td>challenges</td><td><code>technique_guesses</code></td><td>One final guess per member at another member's tagged Board Shot</td><td>Only the guesser, their own guess</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The non-negotiables</h3>
+  <ul>
+    <li><strong>Service-role (secret) key is server-only.</strong> Never in a <code>NEXT_PUBLIC_*</code> variable, never in a client component, never used to answer a user's read. Its permitted uses are the recorded exceptions in secure-coding R9; the client is <code>src/lib/supabase/admin.ts</code>. Modules that hold it import <code>server-only</code>.</li>
+    <li><strong>R2 bucket stays private.</strong> No public access, no public URLs. Signed GET URLs only for Shots the user can read under RLS (30-minute signing windows, 1-hour expiry).</li>
+    <li><strong>Never store GPS.</strong> Only the EXIF whitelist reaches the database. The only location-like value stored is the optional Home zone, a timezone name.</li>
+    <li><strong>Every new or changed table ships with an RLS test:</strong> owner can, other user cannot, non-member cannot.</li>
+    <li><strong>Never edit an applied migration.</strong> Fix forward with <code>./run db:migration &lt;name&gt;</code>.</li>
+    <li><strong>Secrets:</strong> <code>.env.local</code> and <code>.env.r2.local</code> are git-ignored. Only <a href="../../.env.example">.env.example</a> (names, no values) is committed. Never print, log, paste or commit a secret value. gitleaks runs in CI.</li>
+  </ul>
+
+  <h3>Relevant ADRs</h3>
+  <p><a href="../adr/0004-supabase-auth-postgres-rls.md">0004</a> RLS enforces privacy ·
+     <a href="../adr/0005-cloudflare-r2-for-photos.md">0005</a> private R2 ·
+     <a href="../adr/0006-client-side-image-processing.md">0006</a> resize in browser, no GPS ·
+     <a href="../adr/0008-shot-as-single-entity.md">0008</a> one Shot entity, walls are views ·
+     <a href="../adr/0009-privacy-model.md">0009</a> private by default ·
+     <a href="../adr/0019-server-only-sign-up.md">0019</a> server-only sign-up ·
+     <a href="../adr/0020-upload-and-storage-contract.md">0020</a> upload contract ·
+     <a href="../adr/0021-jpeg-upload-output.md">0021</a> JPEG output</p>
+
+  <p class="next"><strong>Where to look next:</strong> <a href="../engineering/data-model.md">data-model.md</a> (every column, policy, trigger and function) and <code>supabase/migrations/</code>.</p>
+</section>
+
+<!-- 6 -->
+<section id="local" aria-labelledby="local-h">
+  <h2 id="local-h">6. Running locally</h2>
+
+  <h3>Prerequisites</h3>
+  <ul>
+    <li><strong>Docker Desktop</strong> with about 5 GB free disk. The app, <code>npm</code>, <code>tsc</code>, ESLint and Vitest all run in containers (Docker Compose).</li>
+    <li><strong>Node on the host</strong>, only so <code>./run</code> can call the pinned Supabase CLI through <code>npx</code>. The app itself runs on Node 22 in the container.</li>
+  </ul>
+
+  <h3>First run</h3>
+<pre><code>./run init     # npm ci in the container, then supabase db reset
+./run up       # start Supabase, write .env.local, start the app, print URLs
+./run checks   # typecheck + lint + content check + unit tests</code></pre>
+  <p>The app is at <code>http://localhost:3000</code> (or <code>APP_PORT</code>), Supabase Studio at <code>http://127.0.0.1:54323</code>. Stop everything with <code>./run down</code>.</p>
+
+  <h3>The <code>./run</code> commands</h3>
+  <p>Every dev task goes through <a href="../../run">./run</a> (<a href="../adr/0011-local-dev-docker-compose.md">ADR 0011</a>). Do not call <code>npm</code>, <code>npx supabase</code> or <code>docker compose</code> directly when a <code>./run</code> command exists.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Command</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><code>./run init</code></td><td>First time: <code>npm ci</code> in the container, then <code>supabase db reset</code></td></tr>
+      <tr><td><code>./run up</code> / <code>down</code> / <code>status</code></td><td>Start, stop, show status</td></tr>
+      <tr><td><code>./run logs [service]</code>, <code>./run sh</code>, <code>./run npm &lt;args&gt;</code></td><td>Logs, a shell, npm, all in the container</td></tr>
+      <tr><td><code>./run checks</code></td><td>Typecheck, lint, content check, unit tests</td></tr>
+      <tr><td><code>./run test &lt;path&gt;</code></td><td>Unit tests scoped to a path</td></tr>
+      <tr><td><code>./run test:db</code></td><td>RLS tests against the local Supabase stack</td></tr>
+      <tr><td><code>./run test:e2e</code></td><td>Playwright in the <code>e2e</code> container (needs <code>./run up</code>)</td></tr>
+      <tr><td><code>./run db:rls-check</code></td><td>Fail if any public table has RLS off</td></tr>
+      <tr><td><code>./run docs:check</code></td><td>Relative-link check plus markdownlint</td></tr>
+      <tr><td><code>./run db:migration &lt;name&gt;</code></td><td>Create a new migration</td></tr>
+      <tr><td><code>./run db:reset</code></td><td>Reset local DB and re-apply migrations (destroys local data; ask first)</td></tr>
+      <tr><td><code>./run db:types</code></td><td>Regenerate <code>src/lib/database.types.ts</code> (generated; never hand-edit)</td></tr>
+      <tr><td><code>./run content:image &lt;url&gt; &lt;course&gt; &lt;name&gt;</code></td><td>Fetch one free-licence lesson photo into <code>public/lessons/</code></td></tr>
+      <tr><td><code>./run r2:smoke</code></td><td>Owner-only check of the real R2 dev bucket</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Environment files</h3>
+  <ul>
+    <li><strong><code>.env.local</code></strong> is written by <code>./run up</code> from <code>supabase status</code>: <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code>, <code>SUPABASE_SECRET_KEY</code>, <code>INVITE_CODE</code>. Mode 600, git-ignored, values never printed. An existing <code>INVITE_CODE</code> is kept; otherwise one is generated. <code>CRON_SECRET</code> is optional locally.</li>
+    <li><strong><code>.env.r2.local</code></strong> holds <code>R2_ACCOUNT_ID</code>, <code>R2_ACCESS_KEY_ID</code>, <code>R2_SECRET_ACCESS_KEY</code>, <code>R2_BUCKET</code> for the dev bucket <code>photo-academy-shots-dev</code>. It is separate because <code>./run up</code> rewrites <code>.env.local</code>. Without it the upload routes answer 503; the rest of the app works. The owner supplies these values.</li>
+    <li><code>src/lib/env.ts</code> validates the variables with Zod; its errors name variables, never values.</li>
+  </ul>
+
+  <h3>Test users and the invite code</h3>
+  <p>There is no seed user. Create an account through the app at <code>/login?mode=create</code> with any username, a password of at least 10 characters and the <code>INVITE_CODE</code> from your <code>.env.local</code>. Open the file yourself; never paste the value anywhere. RLS tests create their own users through <code>tests/db/helpers.ts</code>, and E2E creates users by signing up with the invite code, which the <code>e2e</code> container receives by name only.</p>
+
+  <h3>Troubleshooting</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Postgres crash-loops, tests fail with "No space left on device"</td><td>Docker Desktop's disk is full (many worktrees each keep a <code>node_modules</code> volume)</td><td>Free space in Docker Desktop; remove volumes you know are unused. Other sessions' volumes are not yours to prune</td></tr>
+      <tr><td>"all predefined address pools have been fully subnetted"</td><td>Too many Docker networks</td><td>Remove unused networks (<code>docker network prune</code> removes only networks with no containers)</td></tr>
+      <tr><td>Saves stall or the dev server stops responding after a long session</td><td>The app container was OOM-killed</td><td><code>docker inspect -f '{{.State.OOMKilled}}' photo-academy-app-1</code>, then <code>./run up</code></td></tr>
+      <tr><td>Auth fails or keys look wrong after restarting Supabase</td><td>Stale <code>.env.local</code>, or <code>config.toml</code> changed</td><td><code>./run down &amp;&amp; ./run up</code> rewrites <code>.env.local</code> and applies <code>config.toml</code></td></tr>
+      <tr><td><code>./run up</code> prints "supabase start failed"</td><td>The CLI output is hidden because it prints keys</td><td>Run <code>npx supabase@2.121.0 start</code> yourself to see the error</td></tr>
+      <tr><td>Port 3000 taken</td><td>Another app or worktree</td><td><code>APP_PORT=3020 ./run up</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div>Supabase CLI ports 54321–54323 (API, Postgres, Studio without auth) bind to all interfaces. On an untrusted network, enable the macOS firewall or run <code>./run down</code>.</div>
+  </div>
+
+  <p class="next"><strong>Where to look next:</strong> <a href="../engineering/local-development.md">local-development.md</a> (ports, CI, R2 dev bucket, auth settings, icons, time zone data).</p>
+</section>
+
+<!-- 7 -->
+<section id="testing" aria-labelledby="testing-h">
+  <h2 id="testing-h">7. Testing strategy</h2>
+  <p>Tests come first: red, then green, then refactor. A test-writer agent writes failing tests and states why each fails, before anyone builds. The strategy is <a href="../adr/0022-e2e-at-prd-completion.md">ADR 0022</a>.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Layer</th><th>Tool and place</th><th>When</th><th>Run it</th></tr></thead>
+    <tbody>
+      <tr><td>Unit and component</td><td>Vitest, <code>tests/unit/</code>; <code>server-only</code> is stubbed so server modules are testable</td><td>Every subtask, red-first</td><td><code>./run checks</code> or <code>./run test tests/unit/shots</code></td></tr>
+      <tr><td>RLS</td><td>Vitest against local Supabase, <code>tests/db/</code></td><td>Every new or changed table; highest priority</td><td><code>./run test:db</code></td></tr>
+      <tr><td>Seam and contract</td><td><code>tests/unit/seams/</code>, plus <code>tests/db/catalog-slugs.test.ts</code> (catalog slugs vs DB slug rules)</td><td>Where two contexts or code and DB must agree</td><td><code>./run checks</code>, <code>./run test:db</code></td></tr>
+      <tr><td>Content schema</td><td><code>scripts/check-content.ts</code></td><td>Every build and every <code>./run checks</code></td><td><code>./run checks</code></td></tr>
+      <tr><td>E2E</td><td>Playwright with axe, <code>tests/e2e/</code></td><td>Only in a PRD's final E2E subtask</td><td><code>./run test:e2e</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>RLS tests: the rules</h3>
+  <ul>
+    <li>Sign in as real test users with the publishable (anon) key. A test that queries through the service-role client bypasses RLS and proves nothing.</li>
+    <li>Every positive case has a matching negative case: owner can, other user cannot, non-member cannot.</li>
+  </ul>
+
+  <h3>E2E only at PRD completion</h3>
+  <ul>
+    <li>Each PRD's Blueprint ends with one E2E subtask. It writes the specs for the PRD's flows, runs the full suite locally at phone and laptop widths, and opens its PR with the <code>e2e</code> label.</li>
+    <li>With the label, CI's <code>db-and-e2e</code> job runs the full suite; without it, no E2E runs.</li>
+    <li>Between E2E subtasks, the verifier checks 390 px and 1440 px widths and the keyboard path by hand.</li>
+    <li>Upload E2E (<code>shots.spec.ts</code>) needs the R2 dev bucket, so it skips without <code>.env.r2.local</code> and in CI. Playwright WebKit cannot store Blobs in IndexedDB, so iPhone Safari uploads are checked by hand.</li>
+  </ul>
+
+  <h3>What CI runs on every PR</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Workflow</th><th>Job</th><th>Runs</th></tr></thead>
+    <tbody>
+      <tr><td><code>ci.yml</code></td><td><code>checks</code></td><td><code>./run checks</code>, <code>./run docs:check</code></td></tr>
+      <tr><td><code>ci.yml</code></td><td><code>secrets</code></td><td>gitleaks over the PR's commits</td></tr>
+      <tr><td><code>db-e2e.yml</code></td><td><code>db-and-e2e</code></td><td><code>./run up</code>, <code>db:rls-check</code>, <code>test:db</code>; plus <code>test:e2e</code> with the <code>e2e</code> label. Skipped for docs-only changes</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="next"><strong>Where to look next:</strong> the <a href="../../.agents/skills/rls-testing/SKILL.md">rls-testing</a> and <a href="../../.agents/skills/e2e-verification/SKILL.md">e2e-verification</a> skills, and <a href="../engineering/local-development.md">local-development.md → CI</a>.</p>
+</section>
+
+<!-- 8 -->
+<section id="deploy" aria-labelledby="deploy-h">
+  <h2 id="deploy-h">8. Deploying and operations</h2>
+
+  <div class="note owner">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div><strong>Owner-only.</strong> The owner creates every account, enters every secret and changes every dashboard setting. Agents and contributors never touch hosted services or see key values. Steps marked <span class="tag own">Owner</span> below are the owner's.</div>
+  </div>
+
+  <h3>Services</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Service</th><th>Used for</th><th>Plan</th></tr></thead>
+    <tbody>
+      <tr><td>GitHub</td><td>Code, pull requests, CI</td><td>Free, private repo</td></tr>
+      <tr><td>Vercel</td><td>Hosts the app at <code>your-app.vercel.app</code>; daily cron</td><td>Hobby (non-commercial)</td></tr>
+      <tr><td>Supabase</td><td>Postgres, RLS, Auth</td><td>Free, Central EU (Frankfurt)</td></tr>
+      <tr><td>Cloudflare R2</td><td>Photos: <code>photo-academy-shots</code> (production), <code>photo-academy-shots-dev</code> (local)</td><td>Free tier (10 GB)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>How a change reaches production</h3>
+  <ol>
+    <li>A PR merges into <code>main</code> (squash, CI green).</li>
+    <li>Vercel's GitHub integration builds and deploys <code>main</code> to production. Every PR also gets a preview deploy, shown as the Vercel check on the PR.</li>
+    <li>If the PR added a migration, the schema is pushed to production right after the merge (below).</li>
+  </ol>
+  <p><strong>Rate-limit caveat:</strong> the Hobby account has a deployment rate limit. On busy days the Vercel check on PRs has failed (observed on several PRs, not yet recorded in deployment.md) with "Deployment rate limited — retry in 24 hours". That is an account limit, not a code failure; the GitHub Actions jobs are the merge gate.</p>
+
+  <h3>Production migrations</h3>
+<pre><code>npx supabase@2.121.0 db push --dry-run   # must list exactly the migrations that merged
+npx supabase@2.121.0 db push</code></pre>
+  <ul>
+    <li>Always dry-run first from an up-to-date <code>main</code>, and stop if the list holds anything unexpected.</li>
+    <li>Standing rule (2026-10-16): after a PR that adds a migration merges, the orchestrator pushes it. The owner granted this until all PRDs ship. Production once ran for hours without a table because no step tied the push to the merge.</li>
+    <li>Linking the CLI to the project needs the database password, which only the owner holds. <span class="tag own">Owner</span></li>
+    <li>Never edit an applied migration; fix forward.</li>
+  </ul>
+
+  <h3>Production environment variables</h3>
+  <p>All server-only; none may ever become <code>NEXT_PUBLIC_*</code>. Set in Vercel for Production and Preview. <span class="tag own">Owner</span></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Variable</th><th>Sensitivity</th></tr></thead>
+    <tbody>
+      <tr><td><code>SUPABASE_URL</code></td><td>Not secret</td></tr>
+      <tr><td><code>SUPABASE_PUBLISHABLE_KEY</code></td><td>Low: public by design; RLS and closed sign-up protect data</td></tr>
+      <tr><td><code>SUPABASE_SECRET_KEY</code></td><td>High: bypasses RLS; sign-up only</td></tr>
+      <tr><td><code>INVITE_CODE</code></td><td>Medium: whoever has it can create an account</td></tr>
+      <tr><td><code>CRON_SECRET</code></td><td>Medium: protects the keep-alive route</td></tr>
+      <tr><td><code>R2_ACCOUNT_ID</code>, <code>R2_BUCKET</code></td><td>Not secret</td></tr>
+      <tr><td><code>R2_ACCESS_KEY_ID</code>, <code>R2_SECRET_ACCESS_KEY</code></td><td>High; production token, scoped to the production bucket</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>R2 buckets <span class="tag own">Owner</span></h3>
+  <ul>
+    <li>Two buckets, public access disabled: production and dev. One API token per bucket, Object Read &amp; Write, scoped to that bucket.</li>
+    <li>CORS on each bucket allows <code>PUT</code> with <code>content-type</code> from its origin (production URL, or <code>http://localhost:3000</code> for dev).</li>
+    <li>The dev token never goes to Vercel.</li>
+  </ul>
+
+  <h3>Keep-alive cron</h3>
+  <p>The Supabase Free plan pauses an idle project. <code>vercel.json</code> schedules <code>GET /api/cron/keepalive</code> at <code>0 6 * * *</code>. The route checks <code>Authorization: Bearer &lt;CRON_SECRET&gt;</code> in constant time (401 otherwise), then calls <code>rpc('keepalive')</code>. Whether that call counts as activity is still <em>verification required</em>: the owner's day-8 check decides it.</p>
+
+  <h3>Owner operations <span class="tag own">Owner</span></h3>
+  <ul>
+    <li><strong>Password reset:</strong> no self-service (no email). The owner sets a new password in the Supabase dashboard and shares it privately.</li>
+    <li><strong>Leaked secret:</strong> rotate in its own dashboard first, update Vercel, redeploy. <code>SUPABASE_SECRET_KEY</code>: create a new secret key, then delete the old one. R2: delete the token, create a new one for the same bucket. <code>INVITE_CODE</code>, <code>CRON_SECRET</code>: generate new values; existing accounts keep working.</li>
+    <li><strong>Open production checks</strong> (Foundation 4.7 checklist): sign-up-closed probe, production smoke test on phone and laptop, cron with the secret, disabling the legacy Supabase keys, the day-8 pause check.</li>
+  </ul>
+
+  <p class="next"><strong>Where to look next:</strong> <a href="../engineering/deployment.md">deployment.md</a> (full owner checklist with results so far).</p>
+</section>
+
+<!-- 9 -->
+<section id="docs" aria-labelledby="docs-h">
+  <h2 id="docs-h">9. Documentation map</h2>
+  <p><strong>Docs are code</strong> (<a href="../adr/0015-docs-as-code.md">ADR 0015</a>). Agents rely on them, so a stale doc is a bug. A change to behaviour, structure, data, commands or setup updates its docs in the same PR. Each fact has one owner doc; others link to it. CI runs <code>./run docs:check</code> (relative links and markdownlint) on every PR.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>You want</th><th>Go to</th></tr></thead>
+    <tbody>
+      <tr><td>The map of every doc</td><td><a href="../README.md">docs/README.md</a></td></tr>
+      <tr><td>Rules for agents and humans</td><td><a href="../../AGENTS.md">AGENTS.md</a></td></tr>
+      <tr><td>Users, purpose, principles</td><td><a href="../../PRODUCT.md">PRODUCT.md</a></td></tr>
+      <tr><td>Data model, upload flow, screens, phases</td><td><a href="../superpowers/specs/2026-10-15-photo-academy-design.md">Design spec</a></td></tr>
+      <tr><td>Scope and acceptance per phase</td><td><a href="../prd/">PRDs</a></td></tr>
+      <tr><td>Courses, lessons, gear profiles</td><td><a href="../curriculum.md">curriculum.md</a></td></tr>
+      <tr><td>Big decisions (immutable once accepted)</td><td><a href="../adr/README.md">ADRs</a></td></tr>
+      <tr><td>Smaller Blueprint-level decisions</td><td><a href="../ai-methodology/decision-log.md">Decision log</a> (DL-NNNN)</td></tr>
+      <tr><td>Architecture, data, local dev, deploy, practices, glossary</td><td><a href="../engineering/">docs/engineering/</a></td></tr>
+      <tr><td>Look and feel, approved mockups, per-subtask screen specs</td><td><a href="../design/visual-direction.md">visual-direction.md</a>, <a href="../design/mockups/">mockups/</a>, <a href="../design/specs/">specs/</a></td></tr>
+      <tr><td>Plans: upcoming, current, completed Blueprints</td><td><a href="../planning/">docs/planning/</a></td></tr>
+      <tr><td>Per-subtask Execution Records</td><td><a href="../planning/records/">docs/planning/records/</a></td></tr>
+      <tr><td>Research behind the curriculum and features; per-lesson briefs</td><td><a href="../research/README.md">docs/research/</a>, <a href="../research/lessons/">research/lessons/</a></td></tr>
+      <tr><td>A context's exports, tables and rules</td><td><code>src/domains/&lt;context&gt;/README.md</code></td></tr>
+      <tr><td>The AI workflow</td><td><a href="../ai-methodology/README.md">docs/ai-methodology/</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Docs are Markdown in English and lint-clean. Migrations update <code>data-model.md</code>; <code>./run</code> or env changes update <code>local-development.md</code>. ADRs are never edited after acceptance; a new ADR supersedes an old one.</p>
+
+  <p class="next"><strong>Where to look next:</strong> <a href="../README.md">docs/README.md</a> and the <a href="../../.agents/skills/writing-lint-clean-markdown/SKILL.md">writing-lint-clean-markdown</a> skill.</p>
+</section>
+
+<!-- 10 -->
+<section id="ai" aria-labelledby="ai-h">
+  <h2 id="ai-h">10. How we work with AI agents</h2>
+  <p>The project was built in a few days by an orchestrator session running many AI agent sessions in parallel. That only works because the process is written down. Agents are as good as their context: docs, patterns and acceptance criteria, not vibes. The workflow is <strong>interactive only</strong>: a human triggers each step, and there is no unattended issue-to-PR path (<a href="../adr/0013-interactive-only-ai-workflow.md">ADR 0013</a>).</p>
+
+  <h3>The three layers</h3>
+  <div class="cards">
+    <div class="card"><h3>1. Context</h3><p><a href="../../AGENTS.md">AGENTS.md</a> is the rulebook. Docs, ADRs, skills in <code>.agents/skills/</code> and agent definitions in <code>.claude/agents/</code> are loaded by everything.</p></div>
+    <div class="card"><h3>2. Thinking phase</h3><p>Human and AI work through the problem before code: Dissect, Brainstorm, Analyse, Decide, Decompose. Output: a Task Blueprint. Then it stops for the owner.</p></div>
+    <div class="card"><h3>3. Autonomous execution</h3><p>Agents build one approved subtask per run through a seven-step pipeline, ending in one draft PR.</p></div>
+    <div class="card"><h3>Orchestrator</h3><p>A session that runs subtasks in parallel sessions, routes findings, merges green PRs and pushes migrations.</p></div>
+  </div>
+
+  <h3>Thinking phase and Task Blueprints</h3>
+  <ul>
+    <li>Say <code>thinking-phase</code> and describe the task. It investigates with read-only agents, consults the <code>architect</code> agent for real design choices, and saves a Blueprint to <code>docs/planning/upcoming/yyMMdd[letter]_name.md</code>.</li>
+    <li><strong>Micro-blueprint:</strong> one subtask that mirrors an existing sibling. If you cannot name the sibling, it is not a micro-blueprint. <strong>Full Blueprint:</strong> anything with a design choice, several subtasks, or a schema or privacy change.</li>
+    <li>Every code change needs at least a micro-blueprint. There is no size exemption. Documentation-only changes need none.</li>
+    <li><strong>Owner gates (G-gates):</strong> decisions a Blueprint cannot settle alone, listed with a recommended option for the owner to approve before the subtask that needs them.</li>
+    <li><strong>Learner journey:</strong> every PRD Blueprint walks a first use as a group member, on phone and laptop, marking each "now what?" moment. It is also the script for the PRD demo.</li>
+    <li>Each subtask states What, Verify, Required skills, Agent, Design spec, Docs to update, tests (red first) and acceptance criteria.</li>
+  </ul>
+
+  <h3>The seven-step pipeline (per code subtask)</h3>
+  <div class="pipeline">
+    <div><b>1 Think</b><span>architect, in the thinking phase</span></div>
+    <div><b>2 Design</b><span>ui-designer writes <code>docs/design/specs/&lt;subtask&gt;.md</code>; skipped with a reason if nothing is visible</span></div>
+    <div><b>3 Tests red</b><span>test-writer: failing tests and why each fails</span></div>
+    <div><b>4 Build</b><span>implementer, or supabase-migration-engineer first for schema</span></div>
+    <div><b>5 Review</b><span>code-reviewer + security-auditor (in parallel, complete diff)</span></div>
+    <div><b>6 Test</b><span>verifier: gates, evidence per criterion, red-proof, widths, axe. Never fixes code</span></div>
+    <div><b>7 Document</b><span>technical-writer, then a docs-only review</span></div>
+    <div><b>Publish</b><span>draft PR with the run record</span></div>
+  </div>
+  <ul>
+    <li><strong>Rework cap:</strong> HIGH or MEDIUM findings go back to step 4. At most <strong>3 rounds for code</strong> and <strong>2 for content</strong>; both reviews repeat on the complete diff each round. LOW findings are recorded, not reworked.</li>
+    <li><strong>Tests-in-rework (<a href="../ai-methodology/decision-log.md">DL-0021</a>):</strong> new code a fix adds ships with its own red-first test in the same round.</li>
+    <li><strong>Strongest tier only:</strong> RLS, grants, migrations that change existing data, auth and sessions, signed URLs, the service-role client and EXIF stay with the opus-tier agents.</li>
+    <li><strong>The session orchestrates; agents do the work.</strong> A run where the session did everything itself (<code>self</code> on every row) is a failed run, because nothing was independently reviewed.</li>
+  </ul>
+
+  <h3>The content pipeline (for <code>content/</code>)</h3>
+  <div class="flow" role="img" aria-label="Content pipeline: content-researcher, content-author, content-reviewer, owner field test">
+    <div class="step">1. content-researcher<small>research brief per lesson, every fact sourced with a confidence</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">2. content-author<small>original text, facts from the brief only</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">3. content-reviewer<small>independent check against the brief</small></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="step">4. Owner field test<small>shoots at least one drill; agents never field-test</small></div>
+  </div>
+  <p>A fact that cannot be sourced is removed, not softened.</p>
+
+  <h3>Fast lane, records and PRD close (<a href="../ai-methodology/decision-log.md">DL-0022</a>)</h3>
+  <ul>
+    <li><strong>Fast lane:</strong> a diff that touches only <code>tests/</code> and <code>docs/</code> is written by test-writer or technical-writer, gets one code-reviewer pass (HIGH or MEDIUM fixed once), and CI is the gate. If it needs production code, it leaves the fast lane.</li>
+    <li><strong>Execution Records:</strong> one file per subtask in <code>docs/planning/records/&lt;blueprint-stem&gt;/&lt;subtask-id&gt;.md</code>, so parallel PRs stop conflicting on one Blueprint. Every step gets a row with the agent requested, the actual executor, skills applied, round and result.</li>
+    <li><strong>PRD close:</strong> the E2E subtask merges, a decisions digest goes to the owner (decisions made under a delegation grant are flagged), the owner demos the Learner journey on their phone in production, the Blueprint moves to <code>completed/</code>, and a friend-facing "What's new" note is added.</li>
+  </ul>
+
+  <h3>The agent roster</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Agent</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>architect</code></td><td>Approaches, context and layer placement, privacy, reversibility</td></tr>
+      <tr><td><code>ui-designer</code></td><td>Screen spec: breakpoints, states, copy, accessibility</td></tr>
+      <tr><td><code>test-writer</code></td><td>Unit, RLS and E2E tests, red-first</td></tr>
+      <tr><td><code>implementer</code></td><td>Application code following a named precedent</td></tr>
+      <tr><td><code>supabase-migration-engineer</code></td><td>Migrations, policies, grants, with RLS tests and regenerated types</td></tr>
+      <tr><td><code>refactoring-specialist</code></td><td>Behaviour-preserving restructuring</td></tr>
+      <tr><td><code>code-reviewer</code></td><td>Reviews the complete diff against AGENTS.md, ADRs and the Definition of Done</td></tr>
+      <tr><td><code>security-auditor</code></td><td>Reviews anything crossing a trust boundary; never replaced by <code>self</code></td></tr>
+      <tr><td><code>verifier</code></td><td>Evidence for every acceptance criterion</td></tr>
+      <tr><td><code>technical-writer</code></td><td>Docs, ADRs, decision-log entries, Blueprints</td></tr>
+      <tr><td><code>content-researcher</code>, <code>content-author</code>, <code>content-reviewer</code></td><td>The content pipeline</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Definitions: <a href="../../.claude/agents/">.claude/agents/</a>. Knowledge lives in skills: <a href="../../.agents/skills/">.agents/skills/</a> (for example <code>secure-coding</code>, <code>rls-testing</code>, <code>supabase-migrations</code>, <code>nextjs-supabase-patterns</code>, <code>ui-implementation</code>, <code>content-authoring</code>, <code>slicing-pull-requests</code>, <code>retro-root-cause</code>). Agents are given resolved <code>SKILL.md</code> paths, never bare names, and start their output with <code>Skills applied:</code>.</p>
+
+  <h3>The orchestrator pattern</h3>
+  <ul>
+    <li>Each subtask runs in its own session, in its own git worktree, on its own branch, so parallel work never shares a working tree.</li>
+    <li>Sessions leave contracts and handover notes for each other, and start from a fresh <code>origin/main</code>.</li>
+    <li>When a PR's CI is green, the orchestrator squash-merges it, then pushes any new migration to production.</li>
+    <li>Two writers never touch the same files at once.</li>
+  </ul>
+
+  <h3>What needs explicit permission</h3>
+  <p>Outside an approved Blueprint run, ask before: running anything other than read-only inspection, running tests, changing dependencies, resetting or changing database state, touching any hosted service, or running <code>git add</code>, <code>commit</code> or <code>push</code>. <code>autonomous-execution</code> grants a narrow set of these for the one subtask being built. Never, under any grant: weaken RLS, expose the secret key, edit an applied migration, make R2 public, handle secret values, force-push or push to <code>main</code>.</p>
+
+  <p class="next"><strong>Where to look next:</strong> <a href="../ai-methodology/README.md">ai-methodology/README.md</a>, <a href="../ai-methodology/thinking-phase.md">thinking-phase.md</a>, <a href="../ai-methodology/autonomous-execution.md">autonomous-execution.md</a>, <a href="../ai-methodology/specialist-team.md">specialist-team.md</a>, <a href="../ai-methodology/task-blueprint-template.md">task-blueprint-template.md</a>.</p>
+</section>
+
+<!-- 11 -->
+<section id="git" aria-labelledby="git-h">
+  <h2 id="git-h">11. Git and PR conventions</h2>
+  <ul>
+    <li><strong>Base branch:</strong> <code>main</code>.</li>
+    <li><strong>Branches:</strong> short-lived, <code>&lt;type&gt;/&lt;short-slug&gt;</code> with a Conventional Commit type: <code>feat/board-invites</code>, <code>fix/…</code>, <code>docs/…</code>, <code>test/…</code>. One branch per Blueprint subtask.</li>
+    <li><strong>Commits:</strong> <code>type(scope): subject</code>, subject 50 characters or fewer, body wrapped at 72. One logical change per commit; <code>./run checks</code> passes after each. Example from history: <code>feat(shots): before/after pairs (P3)</code>.</li>
+    <li><strong>Pull requests:</strong> one subtask per PR, opened as a draft, marked ready when CI is green, squash-merged. Add the <code>e2e</code> label only on a PRD's E2E subtask.</li>
+    <li><strong>Never</strong> force-push, push to <code>main</code> or rewrite published history.</li>
+    <li>Agents may commit and push their own branch, and squash-merge with <code>gh pr merge --squash</code> once CI is green (owner decision 2026-10-16).</li>
+  </ul>
+  <p class="next"><strong>Where to look next:</strong> <a href="../../AGENTS.md">AGENTS.md → Git</a> and the <a href="../../.agents/skills/slicing-pull-requests/SKILL.md">slicing-pull-requests</a> skill for changes too big for one PR.</p>
+</section>
+
+<!-- 12 -->
+<section id="rules" aria-labelledby="rules-h">
+  <h2 id="rules-h">12. Code rules cheat sheet</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>TypeScript</h3>
+      <ul>
+        <li><code>strict</code>. No <code>any</code>: use <code>unknown</code> and narrow with Zod.</li>
+        <li>No <code>@ts-ignore</code>. A <code>@ts-expect-error</code> needs a reason on the same line.</li>
+        <li>No non-null <code>!</code> on data from outside the process.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Boundaries</h3>
+      <ul>
+        <li>Zod validates every boundary: forms, server action and route input, env vars, content frontmatter.</li>
+        <li>Server actions and route handlers are public endpoints: authenticate with <code>getUser()</code> and validate inside each one.</li>
+        <li><code>src/proxy.ts</code> is a convenience redirect, not the authorisation check.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Next.js 16</h3>
+      <ul>
+        <li><code>cookies()</code>, <code>headers()</code>, <code>params</code> and <code>searchParams</code> are async.</li>
+        <li><code>'use client'</code> only where interactivity needs it. Client components never import <code>server/</code> or non-public env vars.</li>
+        <li>Use <code>@supabase/ssr</code>. Check the installed version's docs; model memory skews older.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>UI</h3>
+      <ul>
+        <li>WCAG 2.2 AA: keyboard path, labels, contrast; phone and laptop widths.</li>
+        <li>Ink default; <code>data-accent</code> and <code>data-scheme</code> on <code>&lt;html&gt;</code>; Instrument Serif + Inter; Lucide line icons.</li>
+        <li>Banned: emoji icons, kicker labels, decorative monospace, glass, gradient text.</li>
+      </ul>
+    </div>
+  </div>
+  <p>Code comments say why, not what. Public <code>domain/</code> and <code>server/</code> functions get a one-line TSDoc summary. Never hand-edit generated files (database types, lockfiles, applied migrations).</p>
+  <p class="next"><strong>Where to look next:</strong> <a href="../../AGENTS.md">AGENTS.md → Code rules</a>, the <a href="../../.agents/skills/secure-coding/SKILL.md">secure-coding</a> and <a href="../../.agents/skills/nextjs-supabase-patterns/SKILL.md">nextjs-supabase-patterns</a> skills, <a href="../design/visual-direction.md">visual-direction.md</a>.</p>
+</section>
+
+<!-- 13 -->
+<section id="first-week" aria-labelledby="week-h">
+  <h2 id="week-h">13. Your first week</h2>
+
+  <h3>Day 1: run it</h3>
+  <ul class="checklist">
+    <li>Install Docker Desktop (about 5 GB free) and Node on the host.</li>
+    <li><code>./run init</code>, then <code>./run up</code>.</li>
+    <li>Create an account at <code>/login?mode=create</code> with the invite code from <code>.env.local</code>; pick a Gear profile on <code>/me</code>; open a lesson and a drill.</li>
+    <li><code>./run checks</code> and <code>./run test:db</code> both green.</li>
+    <li>Ask the owner for R2 dev access if you will work on uploads.</li>
+  </ul>
+
+  <h3>Days 2–3: read these 10 docs, in order</h3>
+  <ol>
+    <li><a href="../../PRODUCT.md">PRODUCT.md</a></li>
+    <li><a href="../README.md">docs/README.md</a></li>
+    <li><a href="../../AGENTS.md">AGENTS.md</a></li>
+    <li><a href="../engineering/architecture.md">architecture.md</a></li>
+    <li><a href="../engineering/glossary.md">glossary.md</a></li>
+    <li><a href="../engineering/practices.md">practices.md</a></li>
+    <li><a href="../engineering/data-model.md">data-model.md</a></li>
+    <li><a href="../engineering/local-development.md">local-development.md</a></li>
+    <li><a href="../ai-methodology/README.md">ai-methodology/README.md</a></li>
+    <li><a href="../ai-methodology/specialist-team.md">specialist-team.md</a></li>
+  </ol>
+  <p>Then skim one finished Blueprint end to end, for example <a href="../planning/completed/261015b_learn.md">Learn</a>, and one Execution Record in <a href="../planning/records/">records/</a>.</p>
+
+  <h3>Days 4–5: ship something small</h3>
+  <ul class="checklist">
+    <li>Pick a planned subtask from a current Blueprint, or a small fix with an obvious sibling to mirror.</li>
+    <li>Run a thinking-phase: in Claude Code, say <code>thinking-phase</code> and describe the task. Expect a micro-blueprint in <code>docs/planning/upcoming/</code>. Check it names the sibling, the tests and the docs to update.</li>
+    <li>Get the owner's approval, then say <code>autonomous-execution</code>. Read the run record in the draft PR: every step should name a real agent, not <code>self</code>.</li>
+    <li>Review the diff yourself, not the claim. Mark ready when CI is green.</li>
+  </ul>
+
+  <p class="next"><strong>Where to look next:</strong> the <a href="../ai-methodology/thinking-phase.md#when-to-skip-steps">skip table</a> for bugs with a known root cause, and <a href="../ai-methodology/task-blueprint-template.md#micro-blueprint">the micro-blueprint template</a>.</p>
+</section>
+
+<!-- 14 -->
+<section id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">14. Glossary and FAQ</h2>
+
+  <h3>Key terms</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Shot</td><td>One uploaded, resized photo with whitelisted EXIF</td></tr>
+      <tr><td>Wall</td><td>A filtered view of Shots (assignment wall, board wall, archive)</td></tr>
+      <tr><td>Drill / Checkpoint / Capstone</td><td>Assignment covering one lesson / 2–4 lessons / lessons of its own course (usually all; a genre mini-capstone covers one or two)</td></tr>
+      <tr><td>Gear profile</td><td><code>nikon-z30</code> or <code>phone</code>; selects tips and hides camera-only lessons</td></tr>
+      <tr><td>Deck, Prompt, Modifier, Spin</td><td>A list of prompts; one challenge; a constraint ("Twist"); a random draw</td></tr>
+      <tr><td>Board, Target</td><td>Shared challenge space; the prompt a member shoots for</td></tr>
+      <tr><td>Upload grant</td><td>A server-issued Shot id a user must hold before creating that Shot</td></tr>
+      <tr><td>Micro-blueprint, Task Blueprint</td><td>The smallest plan (one subtask, a named sibling) and the full plan</td></tr>
+      <tr><td>Research brief</td><td>Per-lesson fact sheet; the content author's only fact source</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Full list: <a href="../engineering/glossary.md">glossary.md</a>.</p>
+
+  <h3>FAQ</h3>
+  <dl>
+    <dt><strong>Can I filter rows in app code instead of writing a policy?</strong></dt>
+    <dd><p>No. Access control is RLS only. App-side filters are allowed for convenience (for example an <code>owner_id</code> filter on a wall) but never as the guard.</p></dd>
+    <dt><strong>The Vercel check failed on my PR. Is it broken?</strong></dt>
+    <dd><p>Look at the message first. "Deployment rate limited" is the Hobby account limit, not your code. The GitHub Actions jobs are the gate.</p></dd>
+    <dt><strong>I need a value from production.</strong></dt>
+    <dd><p>Ask the owner. Contributors and agents never read, print or handle secret values.</p></dd>
+    <dt><strong>My change is tiny. Do I need a Blueprint?</strong></dt>
+    <dd><p>For code, yes: at least a micro-blueprint. For docs only, no.</p></dd>
+    <dt><strong>Where do I write E2E tests?</strong></dt>
+    <dd><p>Only in a PRD's final E2E subtask. Everywhere else, cover the behaviour with unit and RLS tests.</p></dd>
+    <dt><strong>A migration is wrong after it merged.</strong></dt>
+    <dd><p>Write a new migration that fixes it forward. Never edit an applied one.</p></dd>
+    <dt><strong>Why is it called a Shot and not a photo?</strong></dt>
+    <dd><p>Ubiquitous language: one term, used the same in code, database, UI and docs.</p></dd>
+  </dl>
+</section>
+
+<footer>
+  <p>Maintained in <code>docs/onboarding/index.html</code>. It summarises and links; the linked docs own the facts. Update it when a PRD changes status or a process rule changes (<a href="../adr/0015-docs-as-code.md">ADR 0015</a>).</p>
+</footer>
+
+</main>
+</div>
+<script>
+  // Contents stay open as a sidebar on laptop; on phone they collapse after a pick.
+  (function () {
+    var toc = document.getElementById('toc');
+    var wide = window.matchMedia('(min-width: 1024px)');
+    var sync = function () { toc.open = wide.matches; };
+    sync();
+    wide.addEventListener('change', sync);
+    toc.addEventListener('click', function (e) {
+      if (e.target.closest('nav a') && !wide.matches) toc.open = false;
+    });
+  })();
+</script>
+</body>
+</html>

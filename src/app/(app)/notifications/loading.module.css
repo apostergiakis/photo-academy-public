@@ -1,0 +1,20 @@
+.bar {
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.title {
+  width: 200px;
+  height: 36px;
+}
+
+.row {
+  height: 64px;
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .title {
+    height: 46px;
+  }
+}

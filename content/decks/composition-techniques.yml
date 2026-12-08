@@ -1,0 +1,48 @@
+title: Composition techniques
+kind: prompt
+summary: Practise one composition idea from the lessons in a single shot.
+prompts:
+  - key: rule-of-thirds
+    text: "Rule of thirds: put your subject on a third line"
+  - key: thirds-horizon
+    text: "Rule of thirds: place the horizon on a third line"
+  - key: leading-lines
+    text: "Leading lines: a line that guides the eye to your subject"
+  - key: lines-from-edge
+    text: "Leading lines: a line that starts at the edge of the frame"
+  - key: framing-gap
+    text: "Framing: use a gap between two walls or buildings to box in your subject"
+  - key: framing-within-frame
+    text: "Framing: a frame inside the scene, like a mirror or a window pane"
+  - key: layering
+    text: "Layering: a foreground, a middle and a background"
+  - key: foreground-interest
+    text: "Layering: add something close to the camera in the foreground"
+  - key: symmetry
+    text: "Symmetry: a scene that mirrors left to right or top to bottom"
+  - key: patterns
+    text: "Patterns: something that repeats"
+  - key: break-the-pattern
+    text: "Patterns: repeat, then one thing that breaks the pattern"
+  - key: visual-weight
+    text: "Visual weight: make a small thing the one the eye lands on first"
+  - key: balance
+    text: "Balance: a big thing on one side, a small bright one on the other"
+  - key: vantage-unusual
+    text: "Vantage point: find the angle most people would never try"
+  - key: vantage-two-ways
+    text: "Vantage point: shoot a subject from eye level, then from somewhere new"
+  - key: fill-the-frame
+    text: "Fill the frame: show only part of your subject"
+  - key: subtraction
+    text: "Subtraction: one clear subject and a plain background"
+  - key: negative-space
+    text: "Subtraction: a small subject against plain sky or a blank wall"
+  - key: rule-of-odds
+    text: "Rule of odds: a group of three things"
+  - key: juxtaposition
+    text: "Juxtaposition: two things that contrast"
+  - key: subject-distance
+    text: "Subject and background distance: step away from the background"
+  - key: perspective
+    text: "Perspective: shoot one scene from two positions and compare the backgrounds"

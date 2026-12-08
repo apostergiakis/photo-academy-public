@@ -1,0 +1,183 @@
+<h2>Screens 2/3 v2: Spin with an optional twist</h2>
+<p class="subtitle">The "wheel" is a slot-machine reel of words in the display serif, not a carnival wheel: it spins, slows and lands. Boards reuse the frame slots for each member's target. Tell me what's wrong, missing or unnecessary.</p>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-lockk" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+</defs></svg>
+
+<style>
+  .ui { font-family:Inter,system-ui,sans-serif; color:#111; font-feature-settings:"tnum" 1; }
+  .serif { font-family:'Instrument Serif',serif; font-weight:400; }
+  svg.i { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .lap { height:590px; border-radius:12px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.10); background:#fff; display:grid; grid-template-columns:220px 1fr; position:relative; margin-bottom:28px; }
+  .side { background:#fafafa; border-right:1px solid #ededed; padding:16px 12px; display:flex; flex-direction:column; gap:2px; }
+  .side .brand { font-size:22px; padding:2px 8px 14px; }
+  .side a { display:flex; align-items:center; gap:10px; padding:8px; border-radius:8px; font-size:13px; color:#4a4a4a; }
+  .side a.on { background:#fff; color:#111; font-weight:500; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .main { padding:22px 34px; overflow:hidden; }
+  .crumbs { font-size:12px; color:#6b6b6b; display:flex; gap:6px; align-items:center; } .crumbs b { color:#111; font-weight:500; } .crumbs svg { width:12px; height:12px; }
+  h1.t { font-size:42px; line-height:1.02; margin:10px 0 6px; letter-spacing:-.01em; }
+  .small { font-size:12px; color:#6b6b6b; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:#111; color:#fff; border-radius:10px; padding:0 16px; height:42px; font-size:14px; font-weight:500; }
+  .btn.ghost { background:#fff; color:#111; border:1px solid #e3e3e3; }
+  .chip { display:inline-flex; align-items:center; gap:6px; border:1px solid #e3e3e3; border-radius:999px; padding:6px 12px; font-size:12.5px; color:#333; }
+  .chip.on { background:#111; color:#fff; border-color:#111; }
+  .label { font-size:12px; color:#6b6b6b; margin:16px 0 8px; }
+
+  /* reels */
+  .reels { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0 18px; }
+  .reel { border:1px solid #e6e6e6; border-radius:14px; height:190px; position:relative; overflow:hidden; background:#fff; }
+  .reel .cap { position:absolute; top:12px; left:16px; font-size:12px; color:#6b6b6b; }
+  .reel .words { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; }
+  .reel .w { font-family:'Instrument Serif',serif; font-size:30px; color:#c9c9c9; line-height:1.25; }
+  .reel .w.hit { font-size:56px; color:#111; line-height:1.1; }
+  .reel::before, .reel::after { content:''; position:absolute; left:0; right:0; height:50px; z-index:1; pointer-events:none; }
+  .reel::before { top:0; background:linear-gradient(#fff,rgba(255,255,255,0)); }
+  .reel::after { bottom:0; background:linear-gradient(rgba(255,255,255,0),#fff); }
+  .reel .rail { position:absolute; left:16px; right:16px; top:50%; transform:translateY(-50%); height:74px; border-top:1px solid #111; border-bottom:1px solid #111; opacity:.12; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .past { margin-top:20px; border-top:1px solid #ededed; padding-top:14px; }
+  .past .it { display:flex; align-items:center; gap:12px; padding:8px 0; font-size:13px; border-bottom:1px solid #f2f2f2; }
+  .past .it .s { margin-left:auto; display:flex; gap:4px; }
+  .mini { width:34px; height:26px; border-radius:3px; object-fit:cover; display:block; }
+  .mini.e { border:1.5px dashed #c4c4c4; box-sizing:border-box; }
+
+  /* board */
+  .bhead { display:flex; align-items:flex-end; gap:20px; }
+  .bhead .right { margin-left:auto; display:flex; gap:10px; align-items:center; }
+  .timer { display:flex; align-items:center; gap:8px; border:1px solid #e6e6e6; border-radius:10px; padding:0 12px; height:42px; font-size:20px; font-weight:500; }
+  .timer small { font-size:11px; color:#6b6b6b; font-weight:400; }
+  .members { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px; }
+  .m { border:1px solid #ececec; border-radius:12px; padding:14px; }
+  .m .who { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; }
+  .av { width:26px; height:26px; border-radius:999px; background:#ddd center/cover; flex:none; }
+  .m .target { font-family:'Instrument Serif',serif; font-size:30px; margin:10px 0 2px; line-height:1; }
+  .m .mod { font-size:12px; color:#6b6b6b; margin-bottom:10px; }
+  .m .slots { display:flex; gap:6px; }
+  .m .slots img, .m .slots .e { width:100%; aspect-ratio:4/3; border-radius:5px; object-fit:cover; display:block; }
+  .m .slots > * { flex:1; }
+  .m .slots .e { border:1.5px dashed #c4c4c4; box-sizing:border-box; display:grid; place-items:center; color:#8a8a8a; }
+  .you { outline:2px solid #111; outline-offset:-1px; }
+
+  /* phones */
+  .phones { display:flex; gap:26px; flex-wrap:wrap; justify-content:center; }
+  .phone { width:290px; height:600px; border-radius:36px; overflow:hidden; background:#fff; position:relative; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.12); }
+  .pc { padding:20px 18px; }
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:76px; border-top:1px solid #ededed; background:#fff; display:grid; grid-template-columns:repeat(5,1fr); padding-top:8px; }
+  .tabbar a { display:grid; justify-items:center; align-content:start; gap:3px; font-size:10.5px; color:#7a7a7a; }
+  .tabbar a.on { color:#111; font-weight:600; }
+  .tabbar .cam { width:46px; height:46px; margin-top:-4px; border-radius:999px; background:#111; color:#fff; display:grid; place-items:center; }
+  .notes { font-size:13.5px; line-height:1.65; max-width:900px; } .notes li { margin-bottom:8px; }
+</style>
+
+<h3>Laptop: Spin</h3>
+<div class="lap ui">
+  <aside class="side">
+    <div class="brand serif">Photo <em>Academy</em></div>
+    <a><svg class="i"><use href="#i-book"/></svg>Learn</a>
+    <a class="on"><svg class="i"><use href="#i-dice"/></svg>Spin</a>
+    <a><svg class="i"><use href="#i-users"/></svg>Boards</a>
+    <a><svg class="i"><use href="#i-images"/></svg>My shots</a>
+  </aside>
+  <div class="main">
+    <h1 class="t serif">Spin a <em>challenge</em></h1>
+    <div class="small">Pick decks, spin, go shoot. Shots you post land on this challenge.</div>
+    <div class="reel" style="margin:22px 0 10px;height:200px"><span class="cap">Subject · Colours, Urban</span><div class="rail"></div>
+      <div class="words"><span class="w">Doors</span><span class="w hit" style="font-size:64px">Something <em>red</em></span><span class="w">Reflections</span></div></div>
+    <div style="margin-bottom:18px"><span class="chip" style="border-style:dashed;padding:8px 14px"><svg class="i" style="width:15px;height:15px"><use href="#i-plus"/></svg>Add a twist <span class="small">· e.g. "from a low angle"</span></span></div>
+    <div class="row">
+      <span class="small" style="margin-right:4px">Timer</span>
+      <span class="chip on">Off</span><span class="chip">15 min</span><span class="chip">1 hour</span><span class="chip">Today</span>
+      <span style="margin-left:auto" class="btn ghost"><svg class="i"><use href="#i-shuffle"/></svg>Spin again</span>
+      <span class="btn"><svg class="i"><use href="#i-camera"/></svg>Shoot this</span>
+    </div>
+    <div class="past">
+      <div class="small" style="margin-bottom:4px">Recent spins</div>
+      <div class="it"><span class="serif" style="font-size:20px">Textures</span><span class="small">· Tuesday · 15 min</span><span class="s"><img class="mini" src="https://picsum.photos/seed/bark/80/60" alt=""><img class="mini" src="https://picsum.photos/seed/wall/80/60" alt=""></span></div>
+      <div class="it"><span class="serif" style="font-size:20px">Cars, <em>through a frame</em></span><span class="small">· Sunday</span><span class="s"><img class="mini" src="https://picsum.photos/seed/car/80/60" alt=""><span class="mini e"></span></span></div>
+    </div>
+  </div>
+</div>
+
+<h3>Laptop: Board</h3>
+<div class="lap ui">
+  <aside class="side">
+    <div class="brand serif">Photo <em>Academy</em></div>
+    <a><svg class="i"><use href="#i-book"/></svg>Learn</a>
+    <a><svg class="i"><use href="#i-dice"/></svg>Spin</a>
+    <a class="on"><svg class="i"><use href="#i-users"/></svg>Boards</a>
+    <a><svg class="i"><use href="#i-images"/></svg>My shots</a>
+  </aside>
+  <div class="main">
+    <div class="crumbs">Boards <svg class="i"><use href="#i-chev"/></svg> <b>Saturday walk</b></div>
+    <div class="bhead">
+      <div><h1 class="t serif">Saturday <em>walk</em></h1><div class="small">4 members · each has their own target · 3 shots each</div></div>
+      <div class="right">
+        <div class="timer"><svg class="i"><use href="#i-timer"/></svg>42:17<small>left</small></div>
+        <span class="btn ghost"><svg class="i"><use href="#i-link"/></svg>Invite</span>
+        <span class="btn"><svg class="i"><use href="#i-camera"/></svg>Post shot</span>
+      </div>
+    </div>
+    <div class="members">
+      <div class="m you"><div class="who"><span class="av" style="background-image:url(https://picsum.photos/seed/me/80/80)"></span>You</div>
+        <div class="target">Something <em>red</em></div><div class="mod">from a low angle · 2 of 3</div>
+        <div class="slots"><img src="https://picsum.photos/seed/redcar/200/150" alt=""><img src="https://picsum.photos/seed/redbike/200/150" alt=""><span class="e"><svg class="i"><use href="#i-plus"/></svg></span></div></div>
+      <div class="m"><div class="who"><span class="av" style="background-image:url(https://picsum.photos/seed/maria/80/80)"></span>Maria</div>
+        <div class="target">Something <em>blue</em></div><div class="mod">from a low angle · 3 of 3</div>
+        <div class="slots"><img src="https://picsum.photos/seed/sea/200/150" alt=""><img src="https://picsum.photos/seed/door/200/150" alt=""><img src="https://picsum.photos/seed/sky/200/150" alt=""></div></div>
+      <div class="m"><div class="who"><span class="av" style="background-image:url(https://picsum.photos/seed/nikos/80/80)"></span>Nikos</div>
+        <div class="target">Trees</div><div class="mod">from a low angle · 1 of 3</div>
+        <div class="slots"><img src="https://picsum.photos/seed/tree/200/150" alt=""><span class="e"><svg class="i"><use href="#i-plus"/></svg></span><span class="e"><svg class="i"><use href="#i-plus"/></svg></span></div></div>
+    </div>
+    <div class="small" style="margin-top:14px">Board shots are visible to members only, unless a member shares them to Everyone.</div>
+  </div>
+</div>
+
+<h3>Phone: Spin and Board</h3>
+<div class="phones ui">
+  <div class="phone">
+    <div class="pc">
+      <h1 class="t serif" style="font-size:34px">Spin a <em>challenge</em></h1>
+      <div class="reel" style="height:150px;margin-top:16px"><span class="cap">Subject</span><div class="rail"></div><div class="words"><span class="w" style="font-size:22px">Doors</span><span class="w hit" style="font-size:40px">Something <em>red</em></span><span class="w" style="font-size:22px">Reflections</span></div></div>
+      <div style="margin-top:10px"><span class="chip" style="border-style:dashed"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"/></svg>Add a twist</span></div>
+      <div class="row" style="margin-top:12px"><span class="chip on">Off</span><span class="chip">15 min</span><span class="chip">1 h</span><span class="chip">Today</span></div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:14px"><span class="btn ghost" aria-label="Spin again"><svg class="i"><use href="#i-shuffle"/></svg></span><span class="btn" style="justify-content:center"><svg class="i"><use href="#i-camera"/></svg>Shoot this</span></div>
+    </div>
+    <nav class="tabbar"><a><svg class="i"><use href="#i-book"/></svg>Learn</a><a class="on"><svg class="i"><use href="#i-dice"/></svg>Spin</a><a><span class="cam"><svg class="i"><use href="#i-camera"/></svg></span></a><a><svg class="i"><use href="#i-users"/></svg>Boards</a><a><svg class="i"><use href="#i-images"/></svg>My shots</a></nav>
+  </div>
+  <div class="phone">
+    <div class="pc">
+      <div class="crumbs">Boards <svg class="i"><use href="#i-chev"/></svg> <b>Saturday walk</b></div>
+      <h1 class="t serif" style="font-size:34px">Saturday <em>walk</em></h1>
+      <div class="timer" style="display:inline-flex;margin:4px 0 12px"><svg class="i"><use href="#i-timer"/></svg>42:17<small>left</small></div>
+      <div class="m you"><div class="who"><span class="av" style="background-image:url(https://picsum.photos/seed/me/80/80)"></span>Your target</div>
+        <div class="target">Something <em>red</em></div><div class="mod">from a low angle · 2 of 3</div>
+        <div class="slots"><img src="https://picsum.photos/seed/redcar/200/150" alt=""><img src="https://picsum.photos/seed/redbike/200/150" alt=""><span class="e"><svg class="i"><use href="#i-plus"/></svg></span></div></div>
+      <div class="small" style="margin:12px 0 6px">Members</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f2f2f2"><span>Maria · <span class="serif" style="font-size:17px">blue</span></span><span class="small">3/3</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0"><span>Nikos · <span class="serif" style="font-size:17px">trees</span></span><span class="small">1/3</span></div>
+    </div>
+    <nav class="tabbar"><a><svg class="i"><use href="#i-book"/></svg>Learn</a><a><svg class="i"><use href="#i-dice"/></svg>Spin</a><a><span class="cam"><svg class="i"><use href="#i-camera"/></svg></span></a><a class="on"><svg class="i"><use href="#i-users"/></svg>Boards</a><a><svg class="i"><use href="#i-images"/></svg>My shots</a></nav>
+  </div>
+</div>
+
+<div class="notes ui">
+  <h3>Notes</h3>
+  <ul>
+    <li><b>Spin:</b> one reel by default. <b>Add a twist</b> slides in a second reel for a modifier only when you ask; remove it with its ✕. The reel is set in the display serif; the landed words become the challenge title. Motion: a quick vertical spin that eases out and lands (respects reduced-motion: then it just fades to the result). Timer chips default to Off.</li>
+    <li><b>Board:</b> one card per member with their own target in large serif and their frame slots; your card is outlined. Countdown, Invite link and Post shot in the header. On the phone you see your target first, others as a compact list.</li>
+    <li>Member names and photos are placeholders.</li>
+  </ul>
+</div>

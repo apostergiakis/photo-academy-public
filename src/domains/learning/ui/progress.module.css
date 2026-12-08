@@ -1,0 +1,257 @@
+/* Mark as read */
+.markRead {
+  margin-top: 32px;
+}
+
+.markBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.markBtn[aria-disabled='true'] {
+  cursor: default;
+}
+
+.markBtn[data-pending='true'] {
+  cursor: progress;
+}
+
+.markBtn[data-read='true'] {
+  border-color: var(--line);
+}
+
+.markStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.markStatus:empty {
+  margin: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Frame-slot thumbs shared by the Continue and Up next cards */
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 56px;
+  height: 42px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.thumbSmall {
+  width: 44px;
+  height: 33px;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.thumbEmpty {
+  border: 1.5px dashed var(--muted);
+}
+
+.thumbMissing {
+  border: 1px solid var(--line);
+}
+
+/* Continue card (Learn home) */
+.continue {
+  margin: 24px 0 32px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.continue h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.continueMeta {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btnPrimary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Up next card (sidebar) */
+.upNext {
+  position: relative;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.upNext a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.upNext a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.upNext a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.upNext:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.upNext a:focus-visible {
+  outline: none;
+}
+
+.upNextMeta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.upNext .thumbs {
+  margin-top: 10px;
+  width: 156px; /* three 44 px thumbs and two 6 px gaps: three per row */
+}
+
+@media (min-width: 768px) {
+  .markBtn {
+    width: auto;
+    min-width: 180px;
+  }
+
+  .continue {
+    padding: 20px 22px;
+  }
+
+  .continue h2 {
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  .btn {
+    flex: none;
+  }
+}
+
+/* Bookmark toggle (lesson header meta row) */
+.bookmarkForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.bookmarkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bookmarkBtn[aria-pressed='true'],
+.bookmarkBtn:hover {
+  border-color: var(--fg);
+}
+
+.bookmarkBtn[aria-disabled='true'] {
+  cursor: progress;
+}

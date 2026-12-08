@@ -1,0 +1,58 @@
+title: Subjects
+kind: prompt
+summary: Everyday things you can find on any walk, so there is always something to shoot.
+prompts:
+  - key: tree
+    text: A tree
+  - key: leaf
+    text: A single leaf
+  - key: flower
+    text: A flower or blossom
+  - key: door
+    text: A door
+  - key: window
+    text: A window
+  - key: bench
+    text: A bench
+  - key: street-sign
+    text: A street sign
+  - key: parked-bicycle
+    text: A parked bicycle
+  - key: puddle
+    text: A puddle
+  - key: shadow
+    text: A shadow on the ground
+  - key: fence
+    text: A fence or railing
+  - key: steps
+    text: Some steps or stairs
+  - key: bridge
+    text: A bridge
+  - key: wall
+    text: A wall with texture
+  - key: lamp-post
+    text: A lamp post
+  - key: cloud
+    text: A cloud or the sky
+  - key: rooftop
+    text: A rooftop or chimney
+  - key: letterbox
+    text: A letterbox or doorbell
+  - key: gate
+    text: A gate
+  - key: path
+    text: A path or pavement
+  - key: crack
+    text: A crack in something
+  - key: bus-stop
+    text: A bus stop or shelter
+  - key: plant-pot
+    text: A plant pot
+  - key: bricks
+    text: A brick or stone wall
+  - key: water
+    text: Water, any kind
+  - key: something-old
+    text: Something old
+  - key: something-small
+    text: Something small

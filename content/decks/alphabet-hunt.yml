@@ -1,0 +1,56 @@
+title: Alphabet Hunt
+kind: prompt
+summary: Find the letters A to Z hiding in signs, railings, branches and shadows.
+prompts:
+  - key: letter-a
+    text: "Find the letter A in the world around you"
+  - key: letter-b
+    text: "Find the letter B in the world around you"
+  - key: letter-c
+    text: "Find the letter C in the world around you"
+  - key: letter-d
+    text: "Find the letter D in the world around you"
+  - key: letter-e
+    text: "Find the letter E in the world around you"
+  - key: letter-f
+    text: "Find the letter F in the world around you"
+  - key: letter-g
+    text: "Find the letter G in the world around you"
+  - key: letter-h
+    text: "Find the letter H in the world around you"
+  - key: letter-i
+    text: "Find the letter I in the world around you"
+  - key: letter-j
+    text: "Find the letter J in the world around you"
+  - key: letter-k
+    text: "Find the letter K in the world around you"
+  - key: letter-l
+    text: "Find the letter L in the world around you"
+  - key: letter-m
+    text: "Find the letter M in the world around you"
+  - key: letter-n
+    text: "Find the letter N in the world around you"
+  - key: letter-o
+    text: "Find the letter O in the world around you"
+  - key: letter-p
+    text: "Find the letter P in the world around you"
+  - key: letter-q
+    text: "Find the letter Q in the world around you"
+  - key: letter-r
+    text: "Find the letter R in the world around you"
+  - key: letter-s
+    text: "Find the letter S in the world around you"
+  - key: letter-t
+    text: "Find the letter T in the world around you"
+  - key: letter-u
+    text: "Find the letter U in the world around you"
+  - key: letter-v
+    text: "Find the letter V in the world around you"
+  - key: letter-w
+    text: "Find the letter W in the world around you"
+  - key: letter-x
+    text: "Find the letter X in the world around you"
+  - key: letter-y
+    text: "Find the letter Y in the world around you"
+  - key: letter-z
+    text: "Find the letter Z in the world around you"

@@ -1,0 +1,43 @@
+# Blueprint 4.8 DB gates on every PR, and E2E only on a PRD's final PR (ADR 0022): the full Playwright suite runs
+# when the PR carries the `e2e` label. A local Supabase stack on the runner: no repository secrets, no production
+# keys. Skipped when only docs, skills or root Markdown change; content/ is app input, so it still runs.
+name: DB and E2E
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths: ['**', '!docs/**', '!*.md', '!.agents/**', '!.claude/**']
+  push:
+    branches: [main]
+    paths: ['**', '!docs/**', '!*.md', '!.agents/**', '!.claude/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  # An ignored label event gets its own group, so it never cancels a real run.
+  group: ${{ github.event.action == 'labeled' && github.event.label.name != 'e2e' && github.run_id || format('db-e2e-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }} # every main commit keeps its run
+
+jobs:
+  db-and-e2e:
+    # Adding a label re-runs the job only when that label is `e2e`.
+    if: github.event.action != 'labeled' || github.event.label.name == 'e2e'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      E2E: ${{ contains(github.event.pull_request.labels.*.name, 'e2e') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false } # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      - run: ./run npm ci
+      - run: ./run up # starts local Supabase, applies migrations, writes .env.local without printing it
+      - run: ./run db:rls-check
+      - run: ./run test:db
+      - if: env.E2E == 'true'
+        run: npx playwright install --with-deps chromium
+      - if: env.E2E == 'true'
+        run: ./run test:e2e

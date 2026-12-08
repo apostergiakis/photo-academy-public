@@ -1,0 +1,36 @@
+title: 10 Frames from One Spot
+kind: prompt
+summary: Stand still and find ten different photos without moving your feet.
+prompts:
+  - key: ten-spot
+    text: "Ten different photos without moving your feet"
+  - key: ten-doorway
+    text: "Stand in a doorway and shoot ten different frames"
+  - key: ten-bench
+    text: "Sit on a bench and shoot ten different frames"
+  - key: ten-window
+    text: "Stand at a window and shoot ten different frames"
+  - key: ten-kitchen
+    text: "Stay in one spot in your kitchen and shoot ten frames"
+  - key: ten-garden
+    text: "Stay in one spot outdoors and shoot ten frames"
+  - key: ten-no-turn
+    text: "Ten frames from one spot, all facing the same way"
+  - key: ten-turn
+    text: "Ten frames from one spot, turning only on the spot"
+  - key: ten-details
+    text: "Ten close details from one spot"
+  - key: ten-subjects
+    text: "Ten frames from one spot, each with a different subject"
+  - key: ten-up-down
+    text: "Ten frames from one spot, from low to high"
+  - key: ten-light
+    text: "Ten frames from one spot, each showing different light"
+  - key: ten-colours
+    text: "Ten frames from one spot, each led by a different colour"
+  - key: ten-lines
+    text: "Ten frames from one spot, each built around a line"
+  - key: ten-crossing
+    text: "Wait at a bus stop or beside a crossing, off the road, and shoot ten frames"
+  - key: ten-cafe
+    text: "Sit at a table and shoot ten frames of what is around you"

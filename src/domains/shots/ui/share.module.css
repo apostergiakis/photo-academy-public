@@ -1,0 +1,302 @@
+/* E1 sharing controls (docs/design/specs/E1-share-toggle.md). Mobile first; tokens only. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Badge: a 44 px hit area anchored bottom-left of the thumb, a 24 px opaque pill inside. */
+.badgeForm {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+}
+
+.badgeStatic {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+}
+
+.badge {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0 6px 6px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 500 12px var(--font-body);
+  cursor: pointer;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 12px var(--font-body);
+  white-space: nowrap;
+}
+
+.badge:hover .pill {
+  border-color: var(--fg);
+}
+
+.badge:focus-visible {
+  outline: none;
+}
+
+.badge:focus-visible .pill {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.badge[data-pending='true'] .pill {
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+}
+
+/* E1b: below 640 px the pill is icon only (the button keeps its aria-label), so it and the 44 px hit area stay in the corner and never cover a ~114 px thumb's centre. */
+@media (max-width: 639px) {
+  .word {
+    display: none;
+  }
+
+  .badge .pill,
+  .badgeStatic .pill {
+    justify-content: center;
+    width: 24px;
+    padding: 0;
+  }
+}
+
+/* Toast: --fg on --bg, no shadow, no timer. The region exists empty so the text is announced. */
+.toastEmpty {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: calc(64px + env(safe-area-inset-bottom) + 12px);
+  left: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 0 0 0 14px;
+  border-radius: 10px;
+  background: var(--fg);
+  color: var(--bg);
+  font: 14px / 1.4 var(--font-body);
+  animation: toast-in 160ms ease-out;
+}
+
+.toast span {
+  flex: 1;
+  padding: 12px 0;
+}
+
+.toast a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bg);
+  text-underline-offset: 3px;
+}
+
+.dismiss {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--bg);
+  cursor: pointer;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Switch: the track is 40 x 24, the hit area 44 x 44; the knob position carries the state. */
+.switchButton,
+.switchWrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.switchInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.track {
+  display: block;
+  box-sizing: border-box;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border: 1.5px solid var(--muted);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.knob {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 120ms ease-out;
+}
+
+.switchButton[aria-checked='true'] .track,
+.switchInput:checked + .track {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.switchButton[aria-checked='true'] .knob,
+.switchInput:checked + .track .knob {
+  background: var(--bg);
+  transform: translateX(16px);
+}
+
+.switchButton[data-pending='true'] .track {
+  border-style: dashed;
+}
+
+.switchButton:disabled {
+  cursor: not-allowed;
+}
+
+.switchButton:disabled .track {
+  border-color: var(--muted);
+  background: var(--muted);
+}
+
+.switchButton:disabled .knob {
+  background: var(--bg);
+}
+
+.switchButton:focus-visible .track,
+.switchInput:focus-visible + .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lightbox row */
+.shareRow {
+  margin: 20px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.shareHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shareLabel {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.help {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hiddenLine,
+.result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.result {
+  margin-top: 8px;
+}
+
+.result:empty {
+  display: none;
+}
+
+.result a {
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+/* Upload sheet row */
+.sheetRow {
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.sheetLabel {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .toast {
+    right: auto;
+    left: 50%;
+    width: min(420px, 100% - 32px);
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .toast {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    width: min(420px, 100% - 48px);
+    transform: none;
+  }
+}

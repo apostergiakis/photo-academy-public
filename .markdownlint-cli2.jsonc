@@ -1,0 +1,22 @@
+// Repo Markdown lint config (Blueprint 4.8). Rules and why they are off: .agents/skills/writing-lint-clean-markdown/SKILL.md
+{
+  "config": {
+    "default": true,
+    "MD013": false, // line length: prose is not hard-wrapped
+    "MD024": false, // duplicate headings: PRDs and Blueprints repeat section names
+    "MD033": false, // inline HTML
+    "MD041": false, // first line heading: agent and skill files start with frontmatter
+    "MD060": false // table pipe spacing
+  },
+  "globs": ["**/*.md"],
+  "gitignore": true,
+  "ignores": [
+    "node_modules/**",
+    ".claude/worktrees/**",
+    ".claude/skills/**", // symlinks to .agents/skills, linted there
+    ".agents/skills/react-best-practices/references/rules/_template.md", // vendored template, bold by design
+    // ADRs 0001-0019 were accepted before this gate and are never edited (docs/adr/README.md); later ADRs are linted
+    "docs/adr/000?-*.md",
+    "docs/adr/001?-*.md"
+  ]
+}

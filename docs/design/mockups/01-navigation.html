@@ -1,0 +1,177 @@
+<h2>Navigation, redone: which organisation?</h2>
+<p class="subtitle">Rebuilt with Lucide line icons and labels, no emoji and no eyebrow labels. Phone navigation is the same for all three (bottom of the page). Each laptop option also shows the signature element: <b>frame slots</b>, where every assignment shows its target as empty frames you fill with your shots.</p>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</defs></svg>
+
+<style>
+  .ui { font-family:Inter,system-ui,sans-serif; color:#111; font-feature-settings:"tnum" 1; }
+  .serif { font-family:'Instrument Serif',serif; font-weight:400; }
+  svg.i { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .lap { height:380px; border-radius:12px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.10); background:#fff; position:relative; }
+  .muted { color:#5f5f5f; }
+  .crumbs { font-size:12px; color:#6b6b6b; display:flex; gap:6px; align-items:center; } .crumbs b { color:#111; font-weight:500; } .crumbs svg { width:12px; height:12px; }
+  h1.t { font-size:46px; line-height:1; margin:10px 0 12px; letter-spacing:-.01em; }
+  .lead { font-size:14px; line-height:1.6; color:#333; max-width:56ch; margin:0; }
+  .heroimg { width:100%; height:120px; object-fit:cover; border-radius:6px; display:block; margin:14px 0 0; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:#111; color:#fff; border-radius:8px; padding:9px 14px; font-size:13px; font-weight:500; }
+  .btn.ghost { background:#fff; color:#111; border:1px solid #e3e3e3; }
+  .avatar { width:28px; height:28px; border-radius:999px; background:url(https://picsum.photos/seed/me/80/80) center/cover; flex:none; }
+  /* frame slots signature */
+  .slots { display:flex; gap:6px; }
+  .slot { width:44px; height:34px; border-radius:4px; overflow:hidden; background:#f1f1f1; }
+  .slot img { width:100%; height:100%; object-fit:cover; display:block; }
+  .slot.empty { background:#fff; border:1.5px dashed #bdbdbd; display:grid; place-items:center; color:#8a8a8a; }
+  .slot.empty svg { width:14px; height:14px; }
+  .upnext { border:1px solid #ececec; border-radius:10px; padding:12px; }
+  .upnext .name { font-size:13px; font-weight:600; margin:0 0 2px; }
+  .upnext .sub { font-size:12px; color:#6b6b6b; margin:0 0 10px; }
+
+  /* A sidebar */
+  .a { display:grid; grid-template-columns:220px 1fr; }
+  .side { background:#fafafa; border-right:1px solid #ededed; padding:16px 12px; display:flex; flex-direction:column; gap:2px; }
+  .side .brand { font-size:22px; padding:2px 8px 14px; }
+  .side a { display:flex; align-items:center; gap:10px; padding:8px; border-radius:8px; font-size:13px; color:#4a4a4a; text-decoration:none; }
+  .side a.on { background:#fff; color:#111; font-weight:500; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .side .grow { flex:1; }
+  .main { padding:22px 34px; overflow:hidden; }
+
+  /* B topbar */
+  .top { display:flex; align-items:center; gap:22px; padding:0 24px; height:56px; border-bottom:1px solid #ededed; }
+  .top .brand { font-size:22px; margin-right:10px; }
+  .top nav { display:flex; gap:4px; }
+  .top nav a { display:flex; align-items:center; gap:7px; padding:7px 10px; border-radius:8px; font-size:13px; color:#5a5a5a; }
+  .top nav a.on { background:#f2f2f2; color:#111; font-weight:500; }
+  .top .right { margin-left:auto; display:flex; gap:10px; align-items:center; }
+  .bgrid { display:grid; grid-template-columns:1fr 240px; gap:28px; padding:20px 24px; }
+
+  /* C command */
+  .cbar { display:flex; align-items:center; gap:16px; padding:0 20px; height:56px; border-bottom:1px solid #ededed; }
+  .cbar .brand { font-size:22px; }
+  .search { flex:1; max-width:460px; margin:0 auto; display:flex; align-items:center; gap:8px; border:1px solid #e3e3e3; border-radius:10px; padding:8px 12px; font-size:13px; color:#7a7a7a; }
+  .kbd { margin-left:auto; border:1px solid #ddd; border-radius:5px; padding:0 6px; font-size:11px; color:#7a7a7a; }
+  .pal { position:absolute; top:62px; left:50%; transform:translateX(-50%); width:440px; background:#fff; border:1px solid #e6e6e6; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,.06),0 18px 48px rgba(0,0,0,.14); padding:6px; font-size:13px; z-index:2; }
+  .pal .grp { font-size:11px; color:#8a8a8a; padding:8px 10px 4px; }
+  .pal .it { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:#333; }
+  .pal .it.sel { background:#f2f2f2; color:#111; }
+  .pal .it .k { margin-left:auto; font-size:11px; color:#9a9a9a; }
+
+  /* phone */
+  .phones { display:flex; gap:22px; justify-content:center; flex-wrap:wrap; }
+  .phone { width:260px; height:520px; border-radius:32px; overflow:hidden; background:#fff; position:relative; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.12); }
+  .phone .pc { padding:18px 18px; }
+  .phone h1.t { font-size:36px; }
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:74px; border-top:1px solid #ededed; background:#fff; display:grid; grid-template-columns:repeat(5,1fr); align-items:start; padding-top:8px; }
+  .tabbar a { display:grid; justify-items:center; gap:3px; font-size:10.5px; color:#7a7a7a; min-height:44px; }
+  .tabbar a.on { color:#111; font-weight:600; }
+  .tabbar .cam { width:46px; height:46px; margin:-4px auto 0; border-radius:999px; background:#111; color:#fff; display:grid; place-items:center; }
+  .tabbar .cam svg { width:22px; height:22px; }
+</style>
+
+<div class="options">
+  <div class="option" data-choice="sidebar" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content" style="width:100%">
+      <div class="lap ui a">
+        <aside class="side">
+          <div class="brand serif">Photo <em>Academy</em></div>
+          <a class="on"><svg class="i"><use href="#i-book"/></svg>Learn</a>
+          <a><svg class="i"><use href="#i-dice"/></svg>Spin</a>
+          <a><svg class="i"><use href="#i-users"/></svg>Boards</a>
+          <a><svg class="i"><use href="#i-images"/></svg>My shots</a>
+          <div class="grow"></div>
+          <div class="upnext"><p class="name">Lines to the subject</p><p class="sub">Drill · 1 shot to go</p>
+            <div class="slots"><div class="slot"><img src="https://picsum.photos/seed/track/120/90" alt=""></div><div class="slot"><img src="https://picsum.photos/seed/fence/120/90" alt=""></div><div class="slot empty"><svg class="i"><use href="#i-plus"/></svg></div></div></div>
+          <a style="margin-top:8px"><span class="avatar"></span>Apostolis</a>
+        </aside>
+        <div class="main">
+          <div class="crumbs">Learn <svg class="i"><use href="#i-chev"/></svg> Composition <svg class="i"><use href="#i-chev"/></svg> <b>Leading lines</b></div>
+          <h1 class="t serif">Leading <em>lines</em></h1>
+          <p class="lead">A line in your frame is a path for the eye. Roads, rails, fences and shadows pull the viewer from the edge of the picture toward something that matters.</p>
+          <img class="heroimg" src="https://picsum.photos/seed/rails/1100/260" alt="Railway tracks converging toward a distant station (placeholder photo)">
+        </div>
+      </div>
+      <h3 style="margin-top:12px">A · Sidebar with labels</h3><p>Icon + label always visible, collapsible to icons. "Up next" assignment with its frame slots lives at the bottom of the sidebar, so the next shooting task is visible on every page.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="topbar" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content" style="width:100%">
+      <div class="lap ui">
+        <header class="top">
+          <span class="brand serif">Photo <em>Academy</em></span>
+          <nav><a class="on"><svg class="i"><use href="#i-book"/></svg>Learn</a><a><svg class="i"><use href="#i-dice"/></svg>Spin</a><a><svg class="i"><use href="#i-users"/></svg>Boards</a><a><svg class="i"><use href="#i-images"/></svg>My shots</a></nav>
+          <div class="right"><span class="btn"><svg class="i"><use href="#i-plus"/></svg>Post shot</span><span class="avatar"></span></div>
+        </header>
+        <div class="bgrid">
+          <div>
+            <div class="crumbs">Composition <svg class="i"><use href="#i-chev"/></svg> <b>Leading lines</b></div>
+            <h1 class="t serif">Leading <em>lines</em></h1>
+            <p class="lead">A line in your frame is a path for the eye. Roads, rails, fences and shadows pull the viewer toward something that matters.</p>
+            <img class="heroimg" src="https://picsum.photos/seed/rails/900/260" alt="Railway tracks (placeholder photo)">
+          </div>
+          <div class="upnext" style="align-self:start"><p class="name">Lines to the subject</p><p class="sub">Drill · 2 of 3 shots</p>
+            <div class="slots"><div class="slot"><img src="https://picsum.photos/seed/track/120/90" alt=""></div><div class="slot"><img src="https://picsum.photos/seed/fence/120/90" alt=""></div><div class="slot empty"><svg class="i"><use href="#i-plus"/></svg></div></div>
+            <div style="margin-top:12px"><span class="btn ghost" style="width:100%;justify-content:center;box-sizing:border-box">Open drill</span></div></div>
+        </div>
+      </div>
+      <h3 style="margin-top:12px">B · Top bar</h3><p>Wordmark, four labelled tabs, "Post shot" and avatar in one bar; the full width goes to reading. Frame slots sit in a right rail next to the lesson.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="command" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content" style="width:100%">
+      <div class="lap ui">
+        <header class="cbar">
+          <span class="brand serif">Photo <em>Academy</em></span>
+          <div class="search"><svg class="i"><use href="#i-search"/></svg>Search lessons, boards, shots<span class="kbd">⌘K</span></div>
+          <span class="btn"><svg class="i"><use href="#i-plus"/></svg>Post shot</span><span class="avatar"></span>
+        </header>
+        <div class="pal">
+          <div class="grp">Continue</div>
+          <div class="it sel"><svg class="i"><use href="#i-book"/></svg>Leading lines<span class="k">Composition</span></div>
+          <div class="grp">Go to</div>
+          <div class="it"><svg class="i"><use href="#i-dice"/></svg>Spin a challenge<span class="k">G S</span></div>
+          <div class="it"><svg class="i"><use href="#i-users"/></svg>Saturday walk<span class="k">Board</span></div>
+          <div class="it"><svg class="i"><use href="#i-images"/></svg>My shots<span class="k">G M</span></div>
+        </div>
+        <div style="padding:22px 34px;opacity:.35">
+          <div class="crumbs">Learn › Composition › <b>Leading lines</b></div>
+          <h1 class="t serif">Leading <em>lines</em></h1>
+        </div>
+      </div>
+      <h3 style="margin-top:12px">C · Command bar (⌘K)</h3><p>No visible menu: search jumps anywhere, with keyboard shortcuts. Cleanest look and fastest for you, but friends must discover where things are.</p>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top:28px">Phone (all options)</h3>
+<div class="phones ui">
+  <div class="phone">
+    <div class="pc">
+      <div class="crumbs">Composition <svg class="i"><use href="#i-chev"/></svg> <b>Leading lines</b></div>
+      <h1 class="t serif">Leading <em>lines</em></h1>
+      <div class="upnext"><p class="name">Lines to the subject</p><p class="sub">Drill · 1 shot to go</p>
+        <div class="slots"><div class="slot" style="width:66px;height:50px"><img src="https://picsum.photos/seed/track/120/90" alt=""></div><div class="slot" style="width:66px;height:50px"><img src="https://picsum.photos/seed/fence/120/90" alt=""></div><div class="slot empty" style="width:66px;height:50px"><svg class="i"><use href="#i-plus"/></svg></div></div></div>
+    </div>
+    <nav class="tabbar">
+      <a class="on"><svg class="i"><use href="#i-book"/></svg>Learn</a>
+      <a><svg class="i"><use href="#i-dice"/></svg>Spin</a>
+      <a><span class="cam"><svg class="i"><use href="#i-camera"/></svg></span></a>
+      <a><svg class="i"><use href="#i-users"/></svg>Boards</a>
+      <a><svg class="i"><use href="#i-images"/></svg>My shots</a>
+    </nav>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+title: Focal-length twists
+kind: modifier
+summary: Twists on your zoom or lens choice, to add to any prompt.
+prompts:
+  - key: one-lens-one-hour
+    text: "One lens, one hour: stay on one lens or zoom setting"
+    phoneText: "One lens, one hour: use only your 1x lens for an hour"
+  - key: zoom-with-feet
+    text: "Zoom with your feet: leave the zoom alone and walk to frame"
+    phoneText: "Pick one lens, then walk until the frame is right"
+  - key: widest-only
+    text: "Stay at your widest zoom setting"
+    phoneText: "Use only your widest lens, such as 0.5x if you have it"
+  - key: longest-only
+    text: "Stay at your longest zoom setting"
+    phoneText: "Use only your longest lens, such as tele if you have it"
+  - key: wide-or-long
+    text: "Find a scene that looks better wide, then one that looks better long"
+    phoneText: "Find a scene that looks better on your widest lens, then one that looks better on your longest"
+  - key: circle-walk
+    text: "Walk a slow circle around your subject without changing the zoom"
+    phoneText: "Walk a slow circle around your subject without changing the lens step"
+  - key: three-zoom-steps
+    text: "Take three shots at three zoom settings"
+    phoneText: "Take three shots on three lens steps"
+  - key: no-zoom-touch
+    text: "Pick a zoom setting and leave it for the whole walk"
+    phoneText: "Pick one lens step and leave it for the whole walk"
+  - key: wide-and-close
+    text: "Go wide and get very close to your subject"
+    phoneText: "Use your widest lens and get very close to your subject"
+  - key: long-and-far
+    text: "Go long and shoot your subject from far away"
+    phoneText: "Use your longest lens and shoot your subject from far away"
+  - key: squash-scene
+    text: "Step far back, then zoom in so near and far things look close together"
+    phoneText: "Step far back, then use your longest lens so near and far things look close together"
+  - key: fit-it-all
+    text: "Zoom out and fit the whole scene in"
+    phoneText: "Switch to your widest lens and fit the whole scene in"
+  - key: tiny-slice
+    text: "Zoom in and shoot only a small slice of the scene"
+    phoneText: "Use your longest lens and shoot only a small slice of the scene"
+  - key: same-size
+    text: "Keep your subject the same size at two different zoom settings"
+    phoneText: "Keep your subject the same size on two different lens steps"
+  - key: step-back-zoom
+    text: "Step back, zoom in, and shoot"
+    phoneText: "Step back, switch to a longer lens, and shoot"

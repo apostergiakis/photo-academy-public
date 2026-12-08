@@ -1,0 +1,338 @@
+/* Box, heading and messages follow GearPicker.module.css; switch rows follow ShareDefaultSwitch.module.css; .primary and
+   .ghost follow friends.module.css (spec N3 section 7). A CSS module cannot cross files, so the values repeat here. */
+.section {
+  box-sizing: border-box;
+  max-width: 560px;
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.line {
+  margin: 0;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.lead {
+  margin: 4px 0 12px;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  font: 500 15px var(--font-body);
+  cursor: pointer;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.ghost {
+  background: none;
+  color: var(--fg);
+}
+
+.primary[aria-disabled='true'],
+.ghost[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary:focus-visible,
+.ghost:focus-visible,
+.textButton:focus-visible,
+.textLink:focus-visible,
+.heading:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ghost:not([aria-disabled='true']):hover {
+    background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  }
+}
+
+.textButton,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 500 14px var(--font-body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.message {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* Checking skeleton: no spinner, no information. */
+.bar {
+  height: 14px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.barLine {
+  width: 60%;
+}
+
+.barLead {
+  width: 90%;
+  height: 13px;
+  margin-bottom: 12px;
+}
+
+.barButton {
+  box-sizing: border-box;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* iOS Home Screen guide */
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.5;
+  counter-increment: step;
+}
+
+.step::before {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  content: counter(step);
+  font: 600 13px var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.shareIcon {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -3px;
+}
+
+/* Kinds block */
+.kinds {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.kindsLabel {
+  margin: 0;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  margin: 0;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sub {
+  margin: 2px 0 0;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hint {
+  margin: 8px 0 12px;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.switchButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.track {
+  display: block;
+  box-sizing: border-box;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border: 1.5px solid var(--muted);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.knob {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 120ms ease-out;
+}
+
+.switchButton[aria-checked='true'] .track {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.switchButton[aria-checked='true'] .knob {
+  background: var(--bg);
+  transform: translateX(16px);
+}
+
+.switchButton[data-pending='true'] .track {
+  border-style: dashed;
+}
+
+.switchButton:disabled {
+  cursor: not-allowed;
+}
+
+.switchButton:disabled .track {
+  border-color: var(--line);
+  background: var(--bg);
+}
+
+.switchButton:disabled .knob {
+  background: var(--line);
+}
+
+.switchButton:focus-visible .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .switchButton:not(:disabled):hover .track {
+    border-color: var(--fg);
+  }
+}
+
+/* Install help */
+.install {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.installButtons {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 18px;
+  }
+
+  .heading {
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+
+  .primary,
+  .ghost {
+    width: auto;
+    min-height: 44px;
+  }
+
+  .installButtons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,32 @@
+title: Modifiers
+kind: modifier
+summary: Twists to add to any prompt, to push you past your first idea.
+prompts:
+  - key: ground-level
+    text: Shoot from ground level
+  - key: from-above
+    text: Shoot from above, looking down
+  - key: vertical-only
+    text: Only vertical frames
+  - key: include-shadow
+    text: Include a shadow
+  - key: fill-frame
+    text: Fill the whole frame with your subject
+  - key: empty-space
+    text: Leave lots of empty space around your subject
+  - key: shoot-through
+    text: Shoot through something, like leaves or a window
+  - key: reflection
+    text: Include a reflection
+  - key: move-closer
+    text: Move closer than feels comfortable
+  - key: off-centre
+    text: Keep your subject off-centre
+  - key: black-and-white
+    text: Shoot in black and white
+  - key: natural-frame
+    text: Frame your subject with an arch, door or branch
+  - key: one-shot
+    text: Take only one shot
+  - key: three-distances
+    text: Take three shots from three distances

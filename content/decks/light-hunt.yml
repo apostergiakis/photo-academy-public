@@ -1,0 +1,46 @@
+title: Light Hunt
+kind: prompt
+summary: Spot different kinds of light and shoot what each one does to a scene.
+prompts:
+  - key: hard-light
+    text: "Hard light: strong sun with sharp-edged shadows"
+  - key: soft-light
+    text: "Soft light: gentle, even light with soft shadows"
+  - key: window-light
+    text: "Window light: someone or something lit by a window"
+  - key: silhouette
+    text: "A silhouette against a bright sky or window"
+  - key: blue-hour
+    text: "Blue hour: the deep blue sky after sunset or before sunrise"
+  - key: golden-hour
+    text: "Golden hour: low, warm light just after sunrise or before sunset"
+  - key: reflection
+    text: "A reflection in water, glass or a shiny surface"
+  - key: long-shadow
+    text: "A long shadow stretching across the ground"
+  - key: side-light
+    text: "Side light: a subject lit from one side"
+  - key: back-light
+    text: "Back light: a subject with the light behind it"
+  - key: front-light
+    text: "Front light: a subject lit straight on"
+  - key: shadow-shape
+    text: "A shadow that makes an interesting shape"
+  - key: light-patch
+    text: "A small patch of light in a dark scene"
+  - key: glow-through
+    text: "Light shining through a leaf or thin fabric"
+  - key: shade
+    text: "A subject in open shade"
+  - key: street-lights
+    text: "Lights coming on in the evening"
+  - key: bright-and-dark
+    text: "Expose for the bright part and let the shadows go dark"
+  - key: high-key
+    text: "A bright, airy scene with few dark tones"
+  - key: low-key
+    text: "A dark, moody scene with a few bright spots"
+  - key: warm-and-cool
+    text: "Warm light and cool light in the same scene"
+  - key: cloudy-day
+    text: "Something lit by an overcast sky"

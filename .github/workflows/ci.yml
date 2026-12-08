@@ -1,0 +1,45 @@
+# Blueprint 4.8 gates that run on every change: checks, docs and secrets. The DB and E2E gates are in db-e2e.yml.
+# Same ./run commands as locally (ADR 0011); CI=true makes ./run run Node natively. No repository secrets.
+name: CI
+
+on:
+  workflow_dispatch: # a manual run makes gitleaks scan the full history
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }} # every main commit keeps its run
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false } # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      - run: ./run npm ci
+      - run: ./run checks
+      - run: ./run docs:check
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks-action lists the PR's commits to scan
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false } # gitleaks needs the commits of the range it scans
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # the per-run token GitHub issues; no repository secret
+          GITLEAKS_ENABLE_COMMENTS: false # needs pull-requests: write, which this workflow does not grant
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false # a findings report would carry what it found
+

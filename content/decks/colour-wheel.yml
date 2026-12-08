@@ -1,0 +1,30 @@
+title: Colour Wheel
+kind: prompt
+summary: Shoot the twelve colours of the colour wheel, then a complementary pair.
+prompts:
+  - key: red
+    text: "Red, like a post box or a berry"
+  - key: red-orange
+    text: "Red-orange, like a ripe tomato or brick"
+  - key: orange
+    text: "Orange, like a citrus fruit or a traffic cone"
+  - key: yellow-orange
+    text: "Yellow-orange, like amber or marigold"
+  - key: yellow
+    text: "Yellow, like a lemon or a dandelion"
+  - key: yellow-green
+    text: "Yellow-green, like a young leaf or lime"
+  - key: green
+    text: "Green, like fresh grass or a leaf"
+  - key: blue-green
+    text: "Blue-green, like teal or sea water"
+  - key: blue
+    text: "Blue, like a clear sky or a painted door"
+  - key: blue-violet
+    text: "Blue-violet, like indigo or a bluebell"
+  - key: violet
+    text: "Violet or purple"
+  - key: red-violet
+    text: "Red-violet, like magenta or a plum"
+  - key: complementary-pair
+    text: "Two colours from opposite sides of the wheel in one frame"

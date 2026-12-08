@@ -1,0 +1,59 @@
+/* Page frame (padding, wordmark, column) comes from ../login/page.module.css so both public pages match. */
+
+.page ::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin: 24px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 48px;
+  margin-top: 32px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  /* One 640 px axis for the message and the spinner below it (S7); the selector outranks the frame's 26 rem column. */
+  .page main {
+    max-width: 640px;
+  }
+
+  .title {
+    font-size: 46px;
+    line-height: 1;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .retry {
+    display: inline-flex;
+    min-width: 10rem;
+  }
+}

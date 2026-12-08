@@ -1,0 +1,336 @@
+/* L8 archive and Me storage (docs/design/specs/L8-my-shots.md). Mobile first. */
+.count {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px var(--font-body);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.apply {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+.top {
+  margin-top: 16px;
+}
+
+.start {
+  justify-content: flex-start;
+}
+
+.none {
+  margin: 0 0 4px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Me: Privacy and Storage (one box, two sections; the Gear section box of 4.4) */
+.box {
+  box-sizing: border-box;
+  max-width: 560px;
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.storageHeading {
+  composes: heading;
+  margin-top: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.row p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.row .sub {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.row span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sharedLine {
+  margin: 4px 0 0;
+  color: var(--fg);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sharedLine span {
+  color: var(--muted);
+}
+
+.sharedLine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+.ruled {
+  border-top: 1px solid var(--line);
+}
+
+.used {
+  margin: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  height: 6px;
+  margin: 8px 0 4px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter div {
+  height: 100%;
+  background: var(--fg);
+}
+
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.warning svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.warning a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .field {
+    flex: 1 1 180px;
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .box {
+    padding: 18px;
+  }
+
+  .heading {
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .form {
+    margin-bottom: 24px;
+  }
+
+  .field {
+    flex: 0 0 220px;
+  }
+}
+
+/* E1 Shared only (docs/design/specs/E1-share-toggle.md §2.5) */
+.checkField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.checkLabel {
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* P3 pairs (docs/design/specs/P3-shot-pairs.md) */
+.lead {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hint {
+  margin: 8px 0 16px;
+}
+
+.pairs {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.caption {
+  display: block;
+  margin-top: 6px;
+  color: var(--fg);
+  font: 500 13px/1.4 var(--font-body);
+}
+
+.captionDate {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .pairs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* P4 A year ago (docs/design/specs/P4-year-ago-reshoot.md) */
+.yearAgo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yearAgoCaption {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 6px;
+  color: var(--fg);
+  font: 500 13px/1.4 var(--font-body);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (min-width: 768px) {
+  .yearAgo {
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .yearAgo {
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* the archive's track: 3 items leave the 4th empty */
+  }
+}

@@ -1,0 +1,126 @@
+/* Switch rules match ShareDefaultSwitch.module.css value for value (spec E2 section 2.2); the row follows B6 Options. */
+.wrap {
+  padding: 0 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+}
+
+.icon {
+  flex: none;
+  color: var(--fg);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  margin: 0;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sub {
+  margin: 2px 0 0;
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.switchButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.track {
+  display: block;
+  box-sizing: border-box;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border: 1.5px solid var(--muted);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.knob {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 120ms ease-out;
+}
+
+.switchButton[aria-checked='true'] .track {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.switchButton[aria-checked='true'] .knob {
+  background: var(--bg);
+  transform: translateX(16px);
+}
+
+.switchButton[data-pending='true'] .track {
+  border-style: dashed;
+}
+
+.switchButton:disabled {
+  cursor: not-allowed;
+}
+
+.switchButton:disabled .track {
+  border-color: var(--line);
+  background: var(--bg);
+}
+
+.switchButton:disabled .knob {
+  background: var(--line);
+}
+
+.switchButton:focus-visible .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .switchButton:not(:disabled):hover .track {
+    border-color: var(--fg);
+  }
+}
+
+.message {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg);
+  font-weight: 500;
+}

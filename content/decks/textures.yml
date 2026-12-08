@@ -1,0 +1,44 @@
+title: Textures
+kind: prompt
+summary: Look closely at surfaces and show how they would feel to touch.
+prompts:
+  - key: rough-bark
+    text: "Rough bark or old wood"
+  - key: peeling-paint
+    text: "Peeling or flaking paint"
+  - key: smooth-stone
+    text: "Something smooth and cool, like stone or glass"
+  - key: rusty-metal
+    text: "Rusty or weathered metal"
+  - key: soft-fabric
+    text: "Soft fabric, like a scarf, blanket or jumper"
+  - key: moss
+    text: "Moss, lichen or something furry"
+  - key: cracked-ground
+    text: "Cracked earth, tarmac or paving"
+  - key: wet-surface
+    text: "Something wet and shiny"
+  - key: leaf-veins
+    text: "The veins of a leaf"
+  - key: woven
+    text: "Something woven or knitted, up close"
+  - key: rope-or-string
+    text: "Rope, string or woven material"
+  - key: grainy-sand
+    text: "Sand, gravel or small stones"
+  - key: bumpy
+    text: "Something bumpy or knobbly"
+  - key: pitted-surface
+    text: "Something worn, scratched or dented"
+  - key: feathery
+    text: "Something feathery or fluffy"
+  - key: bubbly
+    text: "Something with bubbles or tiny holes"
+  - key: ridged
+    text: "Ridges or grooves, like corrugated metal"
+  - key: shiny-vs-matt
+    text: "A shiny surface next to a dull one"
+  - key: wood-grain
+    text: "Cut wood showing its grain"
+  - key: frosted
+    text: "Frost, condensation or raindrops on a surface"

@@ -1,0 +1,6 @@
+title: !!js/function "function () { return 1 }"
+kind: prompt
+summary: x
+prompts:
+  - key: red
+    text: Find red

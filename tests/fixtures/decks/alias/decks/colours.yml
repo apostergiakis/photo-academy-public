@@ -1,0 +1,6 @@
+title: &t Colours
+kind: prompt
+summary: *t
+prompts:
+  - key: red
+    text: Find red

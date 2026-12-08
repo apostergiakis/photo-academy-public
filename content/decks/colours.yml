@@ -1,0 +1,46 @@
+title: Colours
+kind: prompt
+summary: Hunt for one colour on your walk and make it the star of the shot.
+prompts:
+  - key: red
+    text: Something red
+  - key: orange
+    text: Something orange
+  - key: yellow
+    text: Something yellow
+  - key: lime-green
+    text: Something bright green
+  - key: deep-green
+    text: Something deep, dark green
+  - key: sky-blue
+    text: Something sky blue
+  - key: deep-blue
+    text: Something deep blue
+  - key: purple
+    text: Something purple
+  - key: pink
+    text: Something pink
+  - key: brown
+    text: Something brown
+  - key: white
+    text: Something white
+  - key: black
+    text: Something black
+  - key: grey
+    text: Something grey
+  - key: turquoise
+    text: Something turquoise
+  - key: gold
+    text: Something gold or golden
+  - key: cream
+    text: Something cream or beige
+  - key: maroon
+    text: Something dark red, like wine
+  - key: peach
+    text: Something peach or coral
+  - key: silver
+    text: Something silver or metallic
+  - key: faded
+    text: Something with a faded colour
+  - key: one-bright-spot
+    text: One bright colour in an otherwise dull scene

@@ -1,0 +1,30 @@
+.page {
+  padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+.column {
+  margin-top: 40px;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 32px;
+  }
+
+  .column {
+    max-width: 26rem;
+    margin: min(20vh, 160px) auto 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding: 34px;
+  }
+}

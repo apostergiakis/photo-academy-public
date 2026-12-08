@@ -1,0 +1,1400 @@
+.page {
+  max-width: 720px;
+  overflow-wrap: anywhere;
+}
+
+.page a,
+.lessonGrid a,
+.hiddenNote a {
+  text-underline-offset: 3px;
+}
+
+.crumbs a,
+.courseRow h3 a,
+.rowLink,
+.rowAction,
+.compact a,
+.columnTitle {
+  text-decoration: none;
+}
+
+.crumbs a:hover,
+.columnTitle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page ol,
+.page ul,
+.lessonGrid ol,
+.lessonGrid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lead {
+  margin: 12px 0 0;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.page h1 {
+  margin: 0;
+}
+
+.h2 {
+  margin: 32px 0 12px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.meta,
+.hiddenNote,
+.gearLine {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hiddenNote {
+  font-size: 14px;
+}
+
+.gearLine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+}
+
+.gearLine a.showAll {
+  margin-inline-start: 12px;
+}
+
+.gearLine svg {
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+.note {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 62ch;
+}
+
+.note svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* Breadcrumbs */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+}
+
+.crumbs [aria-current='page'] {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.crumbHideable {
+  display: none !important;
+}
+
+/* Learn home */
+.homeHead {
+  margin-top: 24px;
+}
+
+.homeHead .h2 {
+  margin: 0;
+}
+
+.courses {
+  margin-top: 8px !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.courseRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 20px;
+  box-sizing: border-box;
+  min-height: 56px;
+  margin-inline: -12px;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 120ms ease-out;
+}
+
+/* Zero specificity, so the tablet .courseMeta column wins. */
+:where(.courseRow > :not(.chevron)) {
+  grid-column: 1;
+}
+
+.courseRow .chevron {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.courseRow:last-child {
+  border-bottom: 0;
+}
+
+.courseRow h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.courseRow h3 a {
+  display: block;
+  color: var(--fg);
+}
+
+.courseRow h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.courseRow:has(> h3 > a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.courseRow a:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .courseRow:hover {
+    background-color: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  }
+
+  .courseRow:hover .chevron {
+    color: var(--fg);
+  }
+}
+
+.courseRow:active {
+  background-color: color-mix(in srgb, var(--fg) 6%, var(--bg));
+}
+
+.courseSummary {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.courseMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.track {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Course outline (full) and every tappable row: the title link is stretched over the row. */
+.page .lessons {
+  border-top: 1px solid var(--line);
+}
+
+.lessons > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 20px;
+  grid-template-areas:
+    'marker text chevron'
+    '. action chevron';
+  column-gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  margin-inline: -12px;
+  padding: 12px;
+  transition: background-color 120ms ease-out;
+}
+
+.rowText {
+  grid-area: text;
+  min-width: 0;
+}
+
+.rowLink {
+  display: block;
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rowLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.rowText .meta {
+  display: block;
+  margin: 2px 0 0;
+}
+
+.row:has(> .rowText > .rowLink:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.rowLink:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .row:hover,
+  .compact li:hover {
+    background-color: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  }
+
+  .row:hover .chevron {
+    color: var(--fg);
+  }
+}
+
+.row:active,
+.compact li:active {
+  background-color: color-mix(in srgb, var(--fg) 6%, var(--bg));
+}
+
+.marker {
+  grid-area: marker;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Read with a drill open: the ring plus a 2 px arc over its right half. Not a percentage, a two-step status. */
+.markerHalf {
+  position: relative;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.markerHalf::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid transparent;
+  border-top-color: var(--fg);
+  border-right-color: var(--fg);
+  border-radius: 50%;
+  rotate: 45deg;
+}
+
+/* Read and every drill complete (or none): the filled tick disc. */
+.markerDone {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.markerUpNext {
+  border: 2px solid var(--accent);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.kindIcon {
+  grid-area: marker;
+  align-self: start;
+  justify-self: center;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.milestoneIcon {
+  grid-area: marker;
+  align-self: start;
+  justify-self: center;
+  margin-top: 4px;
+  color: var(--fg);
+}
+
+.chevron {
+  grid-area: chevron;
+  align-self: center;
+  flex: none;
+  color: var(--muted);
+}
+
+.upNextWord {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rowAction {
+  position: relative;
+  z-index: 1;
+  grid-area: action;
+  justify-self: start;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Assignment rows: no hairlines between them, 8px apart; under a lesson they indent to its title. */
+ul.assignments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.assignments .row {
+  min-height: 56px;
+  padding: 8px 12px;
+}
+
+.assignments .rowLink {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.lessons .assignments .row {
+  margin-left: 28px;
+}
+
+.assignments .kindIcon {
+  margin-top: 0;
+}
+
+.slotStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.slotSmall {
+  width: 44px;
+  height: 30px;
+  border: 1.5px dashed var(--muted);
+  border-radius: 4px;
+}
+
+/* Large frame slots */
+.slotsLarge {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px !important;
+}
+
+.slotLarge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 3 / 2;
+  border: 1.5px dashed var(--muted);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.slotAdd {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .slotAdd:hover {
+    border-color: var(--fg);
+  }
+}
+
+/* Filled frame slot: the shot's thumb fills the slot; the link is the target and carries the focus ring. */
+.slotFilled {
+  position: relative; /* anchors the share badge */
+  display: block;
+  border: 0;
+}
+
+.slotLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.slotLink img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.slotMissing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.inlineIcon {
+  vertical-align: -2px;
+  margin-right: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Assignment page */
+.objective {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.brief {
+  margin-top: 16px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.brief p {
+  margin: 0 0 12px;
+}
+
+.page .selfCheck {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.5;
+  list-style: decimal;
+  padding-left: 24px;
+}
+
+.covers {
+  margin: 24px 0 0;
+  font-size: 15px;
+}
+
+.covers a {
+  text-decoration: underline;
+}
+
+/* Markdown bodies */
+.prose {
+  max-width: 65ch;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.prose h2 {
+  margin: 32px 0 8px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.prose p {
+  margin: 0 0 16px;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* After the .lessonGrid / .page reset, same specificity, so the markers win inside Markdown bodies. */
+.prose ul {
+  margin: 0 0 16px;
+  padding-left: 24px;
+  list-style: disc;
+}
+
+.prose ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 4px;
+}
+
+.prose li::marker,
+.tipBody li::marker {
+  color: var(--muted);
+}
+
+.prose li ul,
+.tipBody li ul {
+  margin: 4px 0 0;
+  list-style: circle;
+}
+
+.prose li ol,
+.tipBody li ol {
+  margin: 4px 0 0;
+  list-style: lower-alpha;
+}
+
+/* Figures: size comes from the figures entry (width/height attributes), so nothing shifts when the file loads. */
+.figure {
+  margin: 24px 0;
+}
+
+.figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.figure img[src$='.webp'] {
+  background: var(--line);
+}
+
+.figure figcaption {
+  margin-top: 8px;
+}
+
+.figCaption,
+.figCredit {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.figCredit {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.figCredit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.figCredit a:hover {
+  color: var(--fg);
+}
+
+/* Tables: hairlines only; fixed layout on phone so the page never scrolls sideways. */
+.prose table {
+  width: 100%;
+  margin: 0 0 24px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.prose th,
+.prose td {
+  padding: 8px 8px 8px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--fg);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Tip box */
+.tip {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.tipHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tipHead h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.tip h3 {
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tipBody {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.tipBody p {
+  margin: 8px 0 0;
+}
+
+.tipBody ul {
+  margin: 8px 0 0;
+  padding-left: 24px;
+  list-style: disc;
+}
+
+.tipBody ol {
+  margin: 8px 0 0;
+  padding-left: 24px;
+  list-style: decimal;
+}
+
+/* Lesson page */
+.lessonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+
+.lessonHeader h1 {
+  margin: 0;
+}
+
+.column {
+  display: none;
+}
+
+.drawer summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.drawer summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: 0 5px;
+  border-right: 1.75px solid currentColor;
+  border-top: 1.75px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 120ms ease-out;
+}
+
+.drawer[open] summary::before {
+  transform: rotate(135deg);
+}
+
+.compact a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.compact a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.compact a[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-title);
+  font-size: 20px;
+  color: var(--fg);
+}
+
+.body .prose {
+  font-size: 16px;
+}
+
+.rail .h2 {
+  margin-top: 8px;
+}
+
+.wall {
+  min-width: 0;
+}
+
+.wall h2 {
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .lead {
+    font-size: 16px;
+  }
+
+  .h2 {
+    font-size: 28px;
+  }
+
+  .crumbHideable {
+    display: inline-flex !important;
+  }
+
+  .homeHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .homeHead .h2 {
+    font-size: 26px;
+  }
+
+  .courseRow {
+    grid-template-columns: 1fr auto 20px;
+    column-gap: 16px;
+  }
+
+  .courseRow .chevron {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .courseRow h3 {
+    font-size: 24px;
+  }
+
+  .courseSummary {
+    grid-column: 1;
+  }
+
+  .courseMeta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-content: flex-end;
+    align-self: start;
+  }
+
+  .row:has(> .rowAction) {
+    grid-template-columns: 28px minmax(0, 1fr) auto 20px;
+    grid-template-areas: 'marker text action chevron';
+  }
+
+  .rowAction {
+    margin-top: 0;
+  }
+
+  .objective {
+    font-size: 18px;
+  }
+
+  .slotsLarge {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .slotLarge {
+    width: 150px;
+    height: 100px;
+    aspect-ratio: auto;
+  }
+
+  .prose,
+  .body .prose {
+    font-size: 17px;
+  }
+
+  .prose h2 {
+    font-size: 28px;
+  }
+
+  .figure {
+    margin: 32px 0;
+  }
+
+  .figurePortrait {
+    max-width: 28rem;
+  }
+
+  .prose table {
+    margin-bottom: 32px;
+    table-layout: auto;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 10px 16px 10px 0;
+  }
+
+  .tip {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lessonGrid {
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .lessonHeader {
+    grid-column: 1 / -1;
+  }
+
+  .drawer {
+    display: none;
+  }
+
+  .column {
+    display: block;
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    position: sticky;
+    top: 24px;
+  }
+
+  .body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .rail {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .wall {
+    grid-column: 2;
+    grid-row: 4;
+  }
+}
+
+@media (min-width: 1280px) {
+  .lessonGrid {
+    grid-template-columns: 220px minmax(0, 1fr) 280px;
+  }
+
+  .rail {
+    grid-column: 3;
+    grid-row: 2;
+    position: sticky;
+    top: 24px;
+  }
+
+  .wall {
+    grid-row: 3;
+  }
+}
+
+/* Compact outline tick */
+.compact li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-inline: -8px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  transition: background-color 120ms ease-out;
+}
+
+.compact li:has(> a[aria-current='page']) {
+  background-color: color-mix(in srgb, var(--fg) 4%, var(--bg));
+}
+
+.compact li:has(> a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.compact a:focus-visible {
+  outline: none;
+}
+
+.compact li a {
+  flex: 1;
+}
+
+.compact li svg {
+  flex: none;
+}
+
+/* Previous and next */
+.pager {
+  margin-top: 24px;
+}
+
+.pager ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* A lone Next fills the row on phones only; from tablet it stays in column 2. */
+@media (max-width: 767px) {
+  .pager li:only-child.pagerNext {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The assignment page sits in .page and gets 32px above the pager. */
+.page .pager {
+  margin-top: 32px;
+}
+
+.pagerNext {
+  grid-column: 2;
+}
+
+.pagerItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.pagerNext .pagerItem {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.pagerItem:hover {
+  border-color: var(--muted);
+}
+
+.pagerItem:hover .pagerTitle {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pagerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pagerDir {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pagerTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.pagerItem svg {
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .pager ul {
+    gap: 12px;
+    max-width: 65ch;
+  }
+
+  .pagerTitle {
+    font-size: 16px;
+  }
+}
+
+/* Resume line (Learn home) */
+.resume {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.resume a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.resume a:hover .resumeTitle {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resumeLabel {
+  color: var(--muted);
+}
+
+.resumeTitle {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* Lesson header meta row: reading time, then the Bookmark toggle */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.metaRow .meta {
+  margin: 0;
+}
+
+/* Bookmarks section (Learn home) */
+.bookmarks {
+  margin-top: 24px;
+}
+
+.bookmarks .h2 {
+  margin: 0 0 8px;
+}
+
+.bookmarkRow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bookmarkRow:last-child {
+  border-bottom: 0;
+}
+
+.bookmarkRow a {
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.bookmarkRow a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bookmarkRow a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.bookmarkRow:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bookmarkRow a:focus-visible {
+  outline: none;
+}
+
+.bookmarkCourse {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .bookmarks .h2 {
+    font-size: 26px;
+  }
+
+  .bookmarkRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .bookmarkCourse {
+    text-align: right;
+  }
+}
+
+/* Practice first (U2): drill line, practise step, quiet pager, wide-only rail */
+.drillLine {
+  margin: 4px 0 0;
+}
+
+.drillLine a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.drillLine svg {
+  color: var(--muted);
+}
+
+.practise {
+  max-width: 65ch;
+  margin-top: 40px;
+  scroll-margin-top: 16px;
+}
+
+.practise .h2 {
+  margin: 0 0 12px;
+}
+
+.drillCard {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.drillTitle {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--fg);
+}
+
+.drillCard .meta {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.drillActions {
+  margin-top: 16px;
+}
+
+/* Same look as the Continue card buttons (CSS modules are not shared). */
+.practiseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.practiseBtnPrimary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.moreLine {
+  margin-top: 8px;
+}
+
+.moreLine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+}
+
+.practise .practiseMark > * {
+  margin-top: 16px;
+}
+
+/* While a drill is open the next link keeps its box but loses its weight. */
+.pagerQuiet .pagerItem {
+  border-color: transparent;
+}
+
+.pagerQuiet .pagerTitle {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.pagerQuiet .pagerItem:hover {
+  border-color: var(--line);
+}
+
+/* The step already carries the drill, so the rail only shows beside the article (sticky column). */
+.railWide {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .drillCard {
+    padding: 20px 22px;
+  }
+
+  .drillTitle {
+    font-size: 26px;
+  }
+
+  .practiseBtn {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1280px) {
+  .railWide {
+    display: block;
+  }
+}
+
+/* E3 "See what friends shot (N)" (docs/design/specs/E3-everyone-wall.md §2.5) */
+.friendsLink {
+  position: relative; /* above the row's stretched title link */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.friendsLinkSmall {
+  margin-top: 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* P5 rhythm slot: 32 px above Bookmarks; 12 px under the Continue card (its 32 px bottom margin gives way), 24 px when there is no card. */
+.rhythm {
+  margin: 24px 0 32px;
+}
+
+.rhythm > p {
+  margin: 0;
+}
+
+section[aria-label='Continue'] + .rhythm {
+  margin-top: -20px;
+}
+
+/* A failed rhythm read renders nothing; the wrapper must not leave a gap. */
+.rhythm:empty {
+  display: none;
+}

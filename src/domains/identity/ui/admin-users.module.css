@@ -1,0 +1,482 @@
+/* A3 manage users (docs/design/specs/A3-admin-users.md). Tokens only. */
+.meRow {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.meLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--fg);
+  font: 500 15px var(--font-body);
+  text-underline-offset: 3px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* The empty region stays in the DOM (so a later result is announced) but takes no space. */
+.status:not(:empty) {
+  margin-top: 16px;
+}
+
+.section {
+  max-width: 1040px;
+  margin-top: 32px;
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.empty {
+  margin: 0;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.empty p + p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.header {
+  display: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  margin: 0;
+  font: 600 16px var(--font-body);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.unknown {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin-left: 8px;
+  padding: 0 8px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  font: 600 12px var(--font-body);
+  vertical-align: middle;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* From 1024 px display: contents lets the row grid place the cells while the markup stays one dl per row. */
+.data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cell {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+}
+
+.cell dd {
+  margin: 0;
+}
+
+.cell dt {
+  font-size: 13px;
+}
+
+.shots {
+  order: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.later {
+  order: 2;
+}
+
+.disabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.never {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ghost,
+.confirm,
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: 500 15px var(--font-body);
+  cursor: pointer;
+}
+
+.ghost {
+  border: 1px solid var(--muted);
+  background: none;
+  color: var(--fg);
+}
+
+.confirm {
+  border: 0;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 4px;
+  border: 0;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.ghost[aria-disabled='true'],
+.confirm[aria-disabled='true'],
+.submit[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.panel {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+}
+
+.panelTitle {
+  margin: 0 0 12px;
+  font: 600 15px var(--font-body);
+  color: var(--fg);
+}
+
+.panelBody {
+  margin: 0 0 12px;
+  max-width: 56ch;
+  font-size: 15px;
+  color: var(--fg);
+}
+
+.panel > div {
+  max-width: 400px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.buttons > * {
+  flex: 1;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rowAlert {
+  grid-column: 1 / -1;
+}
+
+.alert:empty {
+  display: none;
+}
+
+.alert:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.fieldError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.create {
+  max-width: 400px;
+}
+
+.create form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* A4 delete account (docs/design/specs/A4-delete-account.md). Copied from the shots .dialog rules (L8). */
+.deleteButton {
+  margin-left: 8px; /* 16 px before Delete, with the 8 px gap */
+}
+
+.heading:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Flat scrim, no blur; the literal of the upload sheet (L5). */
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+.dialogBody {
+  padding: 24px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dialogBody p {
+  margin: 0;
+}
+
+.dialogTitle {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.dialogList {
+  margin: 8px 0;
+  padding-left: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dialogList li + li {
+  margin-top: 6px;
+}
+
+.boardsLine:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.skeleton {
+  display: inline-block;
+  width: 180px;
+  max-width: 100%;
+  height: 14px;
+  background: var(--line);
+  vertical-align: middle;
+}
+
+.dialogList .ghost {
+  min-height: 44px;
+  margin-top: 6px;
+}
+
+.dialogFinal {
+  font-weight: 600;
+}
+
+.dialogField {
+  margin-top: 20px;
+}
+
+.dialogBody .pendingLine {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pendingLine:empty {
+  display: none;
+}
+
+.dialogActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dialog .ghost[aria-disabled='true'],
+.dialog .confirm[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 26px;
+  }
+
+  .ghost,
+  .confirm,
+  .submit {
+    min-height: 44px;
+  }
+
+  .submit {
+    width: auto;
+  }
+
+  .buttons > * {
+    flex: 0 0 auto;
+  }
+
+  .dialogActions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .dialogField input {
+    height: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Header and rows share one template, so the columns line up and nothing can force a sideways scroll. */
+  .header,
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) 100px 130px 130px 56px minmax(0, 1.8fr);
+    column-gap: 12px;
+    align-items: center;
+  }
+
+  .header {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font: 500 13px var(--font-body);
+    color: var(--muted);
+  }
+
+  .header span:nth-child(5) {
+    text-align: right;
+  }
+
+  .list {
+    border-top: 0;
+  }
+
+  .row {
+    min-height: 56px;
+    padding: 12px 0;
+  }
+
+  .data,
+  .cell {
+    display: contents;
+  }
+
+  .cell dd {
+    font-size: 14px;
+    color: var(--fg);
+  }
+
+  .cell dd.never {
+    color: var(--muted);
+  }
+
+  .cell dd.statusValue {
+    color: var(--muted);
+  }
+
+  .cell dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .shots,
+  .later {
+    order: 0;
+  }
+
+  .shots dd {
+    text-align: right;
+    width: 100%;
+  }
+
+  .actions {
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+}

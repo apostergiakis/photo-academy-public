@@ -1,0 +1,188 @@
+<h2>Screens 3/3: Learn home and Me</h2>
+<p class="subtitle">The last set. Learn home is where you land after logging in; Me holds your gear, themes and sharing default. Tell me what's wrong, missing or unnecessary.</p>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+</defs></svg>
+
+<style>
+  .ui { font-family:Inter,system-ui,sans-serif; color:#111; font-feature-settings:"tnum" 1; }
+  .serif { font-family:'Instrument Serif',serif; font-weight:400; }
+  svg.i { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .lap { height:620px; border-radius:12px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.10); background:#fff; display:grid; grid-template-columns:220px 1fr; margin-bottom:28px; }
+  .side { background:#fafafa; border-right:1px solid #ededed; padding:16px 12px; display:flex; flex-direction:column; gap:2px; }
+  .side .brand { font-size:22px; padding:2px 8px 14px; }
+  .side a { display:flex; align-items:center; gap:10px; padding:8px; border-radius:8px; font-size:13px; color:#4a4a4a; }
+  .side a.on { background:#fff; color:#111; font-weight:500; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .side .grow { flex:1; }
+  .av { width:28px; height:28px; border-radius:999px; background:url(https://picsum.photos/seed/me/80/80) center/cover; flex:none; }
+  .main { padding:24px 34px; overflow:hidden; }
+  h1.t { font-size:44px; line-height:1.02; margin:0 0 6px; letter-spacing:-.01em; }
+  .small { font-size:12px; color:#6b6b6b; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:#111; color:#fff; border-radius:10px; padding:0 16px; height:42px; font-size:14px; font-weight:500; }
+  /* continue */
+  .cont { display:grid; grid-template-columns:1.2fr 1fr; gap:0; border:1px solid #ececec; border-radius:14px; overflow:hidden; margin:18px 0 22px; }
+  .cont img { width:100%; height:100%; min-height:200px; object-fit:cover; display:block; }
+  .cont .body { padding:20px 22px; display:flex; flex-direction:column; }
+  .cont h2 { font-size:34px; margin:4px 0 6px; line-height:1; }
+  .slots { display:flex; gap:6px; margin:12px 0 16px; }
+  .slot { width:56px; height:42px; border-radius:4px; overflow:hidden; } .slot img { width:100%; height:100%; object-fit:cover; display:block; }
+  .slot.e { border:1.5px dashed #c4c4c4; box-sizing:border-box; display:grid; place-items:center; color:#8a8a8a; }
+  /* courses */
+  .courses { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .course h3 { font-size:22px; margin:8px 0 2px; line-height:1.05; }
+  .course img { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:8px; display:block; }
+  .bar { height:3px; background:#ececec; border-radius:3px; margin-top:8px; } .bar i { display:block; height:100%; background:#111; border-radius:3px; }
+  .course .lock { font-size:11.5px; color:#6b6b6b; display:flex; gap:5px; align-items:center; margin-top:4px; }
+  /* me */
+  .mewrap { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:16px; }
+  .sec { border:1px solid #ececec; border-radius:14px; padding:18px; }
+  .sec h2 { font-size:24px; margin:0 0 12px; }
+  .gear { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .gopt { border:1px solid #e3e3e3; border-radius:10px; padding:12px; font-size:13px; display:flex; gap:10px; align-items:flex-start; }
+  .gopt.on { border-color:#111; box-shadow:inset 0 0 0 1px #111; }
+  .gopt small { display:block; color:#6b6b6b; font-size:11.5px; margin-top:2px; }
+  .seg { display:inline-flex; border:1px solid #e3e3e3; border-radius:10px; overflow:hidden; font-size:13px; }
+  .seg span { display:flex; align-items:center; gap:6px; padding:8px 12px; color:#4a4a4a; } .seg span.on { background:#111; color:#fff; }
+  .sw { display:flex; gap:10px; }
+  .swatch { width:34px; height:34px; border-radius:999px; display:grid; place-items:center; color:#fff; }
+  .swatch.on { box-shadow:0 0 0 2px #fff,0 0 0 4px #111; }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid #f0f0f0; font-size:13.5px; }
+  .row:first-of-type { border-top:0; }
+  .switch { width:36px; height:22px; border-radius:999px; background:#d4d4d4; position:relative; flex:none; } .switch::after { content:''; position:absolute; width:18px; height:18px; top:2px; left:2px; border-radius:999px; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .meter { height:6px; background:#ececec; border-radius:6px; margin:8px 0 4px; } .meter i { display:block; height:100%; width:12%; background:#111; border-radius:6px; }
+  /* phone */
+  .phones { display:flex; gap:26px; justify-content:center; flex-wrap:wrap; }
+  .phone { width:290px; height:600px; border-radius:36px; overflow:hidden; background:#fff; position:relative; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.12); }
+  .pc { padding:20px 18px; }
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:76px; border-top:1px solid #ededed; background:#fff; display:grid; grid-template-columns:repeat(5,1fr); padding-top:8px; }
+  .tabbar a { display:grid; justify-items:center; align-content:start; gap:3px; font-size:10.5px; color:#7a7a7a; }
+  .tabbar a.on { color:#111; font-weight:600; }
+  .tabbar .cam { width:46px; height:46px; margin-top:-4px; border-radius:999px; background:#111; color:#fff; display:grid; place-items:center; }
+  .notes { font-size:13.5px; line-height:1.65; max-width:900px; } .notes li { margin-bottom:8px; }
+</style>
+
+<h3>Laptop: Learn home</h3>
+<div class="lap ui">
+  <aside class="side">
+    <div class="brand serif">Photo <em>Academy</em></div>
+    <a class="on"><svg class="i"><use href="#i-book"/></svg>Learn</a>
+    <a><svg class="i"><use href="#i-dice"/></svg>Spin</a>
+    <a><svg class="i"><use href="#i-users"/></svg>Boards</a>
+    <a><svg class="i"><use href="#i-images"/></svg>My shots</a>
+    <div class="grow"></div>
+    <a><span class="av"></span>Apostolis</a>
+  </aside>
+  <div class="main">
+    <h1 class="t serif">Good evening, <em>Apostolis</em></h1>
+    <div class="small">You've posted 14 shots this month. One drill is waiting for its last frame.</div>
+    <div class="cont">
+      <img src="https://picsum.photos/seed/rails/800/500" alt="Railway tracks (placeholder)">
+      <div class="body">
+        <h2 class="serif">Leading <em>lines</em></h2>
+        <div class="small">Composition · Drill: lines to the subject · 1 shot to go</div>
+        <div class="slots"><span class="slot"><img src="https://picsum.photos/seed/track/120/90" alt=""></span><span class="slot"><img src="https://picsum.photos/seed/fence/120/90" alt=""></span><span class="slot e"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"/></svg></span></div>
+        <div style="margin-top:auto;display:flex;gap:8px"><span class="btn">Open drill</span><span class="btn" style="background:#fff;color:#111;border:1px solid #e3e3e3">Read lesson</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px"><h2 class="serif" style="font-size:26px;margin:0">Courses</h2><span class="small">Showing lessons for Nikon Z30</span></div>
+    <div class="courses">
+      <div class="course"><img src="https://picsum.photos/seed/hands/400/270" alt=""><h3 class="serif">Start <em>here</em></h3><div class="small">4 of 4 lessons</div><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="course"><img src="https://picsum.photos/seed/stairs2/400/270" alt=""><h3 class="serif">Composition</h3><div class="small">3 of 8 lessons · 2 of 6 assignments</div><div class="bar"><i style="width:38%"></i></div></div>
+      <div class="course"><img src="https://picsum.photos/seed/golden/400/270" alt=""><h3 class="serif">Light</h3><div class="small">Not started</div><div class="bar"><i style="width:0"></i></div></div>
+      <div class="course"><img src="https://picsum.photos/seed/lens/400/270" alt=""><h3 class="serif">Exposure</h3><div class="small">Not started</div><div class="lock"><svg class="i" style="width:13px;height:13px"><use href="#i-camera"/></svg>Camera track</div></div>
+    </div>
+  </div>
+</div>
+
+<h3>Laptop: Me</h3>
+<div class="lap ui">
+  <aside class="side">
+    <div class="brand serif">Photo <em>Academy</em></div>
+    <a><svg class="i"><use href="#i-book"/></svg>Learn</a>
+    <a><svg class="i"><use href="#i-dice"/></svg>Spin</a>
+    <a><svg class="i"><use href="#i-users"/></svg>Boards</a>
+    <a><svg class="i"><use href="#i-images"/></svg>My shots</a>
+    <div class="grow"></div>
+    <a class="on"><span class="av"></span>Apostolis</a>
+  </aside>
+  <div class="main">
+    <h1 class="t serif">Apostolis</h1>
+    <div class="small">apostolis@… · member since October</div>
+    <div class="mewrap">
+      <div class="sec">
+        <h2 class="serif">Gear</h2>
+        <div class="gear">
+          <div class="gopt on"><svg class="i"><use href="#i-camera"/></svg><div>Nikon Z30<small>16-50mm, 50-250mm</small></div></div>
+          <div class="gopt"><svg class="i"><use href="#i-phone"/></svg><div>Phone<small>Any smartphone</small></div></div>
+        </div>
+        <div class="small" style="margin-top:10px">Lessons show tips for your gear. Phone hides camera-only lessons.</div>
+        <h2 class="serif" style="margin-top:20px">Appearance</h2>
+        <div class="seg"><span><svg class="i" style="width:15px;height:15px"><use href="#i-monitor"/></svg>System</span><span class="on"><svg class="i" style="width:15px;height:15px"><use href="#i-sun"/></svg>Light</span><span><svg class="i" style="width:15px;height:15px"><use href="#i-moon"/></svg>Dark</span></div>
+        <div class="small" style="margin:14px 0 8px">Accent</div>
+        <div class="sw">
+          <span class="swatch on" style="background:#111" aria-label="Ink"><svg class="i" style="width:15px;height:15px"><use href="#i-check"/></svg></span>
+          <span class="swatch" style="background:#d9411e" aria-label="Vermilion"></span>
+          <span class="swatch" style="background:#2448d6" aria-label="Cobalt"></span>
+        </div>
+      </div>
+      <div class="sec">
+        <h2 class="serif">Sharing</h2>
+        <div class="row"><div>Share assignment shots by default<div class="small">Off: new shots stay private until you share them.</div></div><span class="switch"></span></div>
+        <div class="row"><div>Location<div class="small">Always removed from every photo.</div></div><span class="small">Removed</span></div>
+        <h2 class="serif" style="margin-top:16px">Storage</h2>
+        <div class="small">214 of 2,000 shots</div>
+        <div class="meter"><i></i></div>
+        <div class="row" style="margin-top:12px;color:#4a4a4a"><span style="display:flex;gap:8px;align-items:center"><svg class="i"><use href="#i-logout"/></svg>Log out</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>Phone: Learn home and Me</h3>
+<div class="phones ui">
+  <div class="phone">
+    <div class="pc">
+      <h1 class="t serif" style="font-size:32px">Good evening, <em>Apostolis</em></h1>
+      <div class="cont" style="grid-template-columns:1fr;margin:14px 0">
+        <img src="https://picsum.photos/seed/rails/600/300" alt="" style="min-height:0;height:120px">
+        <div class="body" style="padding:14px"><h2 class="serif" style="font-size:26px">Leading <em>lines</em></h2><div class="small">1 shot to go</div>
+          <div class="slots" style="margin:10px 0 0"><span class="slot"><img src="https://picsum.photos/seed/track/120/90" alt=""></span><span class="slot"><img src="https://picsum.photos/seed/fence/120/90" alt=""></span><span class="slot e"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"/></svg></span></div></div>
+      </div>
+      <h2 class="serif" style="font-size:22px;margin:0 0 6px">Courses</h2>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #f0f0f0"><span>Composition</span><span class="small">3 / 8</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0"><span>Light</span><span class="small">Not started</span></div>
+    </div>
+    <nav class="tabbar"><a class="on"><svg class="i"><use href="#i-book"/></svg>Learn</a><a><svg class="i"><use href="#i-dice"/></svg>Spin</a><a><span class="cam"><svg class="i"><use href="#i-camera"/></svg></span></a><a><svg class="i"><use href="#i-users"/></svg>Boards</a><a><svg class="i"><use href="#i-images"/></svg>My shots</a></nav>
+  </div>
+  <div class="phone">
+    <div class="pc">
+      <div style="display:flex;align-items:center;gap:10px"><span class="av" style="width:40px;height:40px"></span><h1 class="t serif" style="font-size:30px;margin:0">Apostolis</h1></div>
+      <div class="sec" style="margin-top:14px;padding:14px"><h2 class="serif" style="font-size:20px;margin:0 0 8px">Gear</h2><div class="gopt on"><svg class="i"><use href="#i-camera"/></svg><div>Nikon Z30<small>16-50mm, 50-250mm</small></div></div></div>
+      <div class="sec" style="margin-top:10px;padding:14px"><h2 class="serif" style="font-size:20px;margin:0 0 8px">Appearance</h2><div class="seg" style="font-size:12px"><span>System</span><span class="on">Light</span><span>Dark</span></div>
+        <div class="sw" style="margin-top:10px"><span class="swatch on" style="background:#111;width:30px;height:30px"></span><span class="swatch" style="background:#d9411e;width:30px;height:30px"></span><span class="swatch" style="background:#2448d6;width:30px;height:30px"></span></div></div>
+    </div>
+    <nav class="tabbar"><a><svg class="i"><use href="#i-book"/></svg>Learn</a><a><svg class="i"><use href="#i-dice"/></svg>Spin</a><a><span class="cam"><svg class="i"><use href="#i-camera"/></svg></span></a><a><svg class="i"><use href="#i-users"/></svg>Boards</a><a><svg class="i"><use href="#i-images"/></svg>My shots</a></nav>
+  </div>
+</div>
+
+<div class="notes ui">
+  <h3>Notes</h3>
+  <ul>
+    <li><b>Learn home</b> leads with "Continue": your current lesson, its drill and frame slots, and two actions. Courses below with progress; camera-only courses are marked, and the line "Showing lessons for Nikon Z30" makes the gear filter visible.</li>
+    <li><b>Me</b> (opened from your avatar at the bottom of the sidebar; on the phone from the avatar on Learn): gear as two big choices, appearance (System / Light / Dark + Ink / Vermilion / Cobalt swatches), sharing default with plain-language explanation, a fixed "location always removed" line, storage quota, log out.</li>
+    <li>Numbers (14 shots, 214 of 2,000) are placeholders.</li>
+  </ul>
+</div>

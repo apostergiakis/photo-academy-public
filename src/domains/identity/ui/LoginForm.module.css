@@ -1,0 +1,174 @@
+.title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lead {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.notice {
+  margin: 24px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--fg);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  caret-color: var(--fg);
+  font: inherit;
+  font-size: 16px; /* 16 px stops iOS Safari zooming on focus */
+  scroll-margin-block: 96px; /* keeps a focused field and its error clear of the keyboard and PWA status bar */
+}
+
+.input[aria-invalid='true'] {
+  border: 2px solid var(--fg);
+  padding: 0 13px;
+}
+
+.input::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.input:-webkit-autofill {
+  box-shadow: inset 0 0 0 100px var(--bg);
+  -webkit-text-fill-color: var(--fg);
+}
+
+.input::-ms-reveal {
+  display: none; /* one toggle: ours */
+}
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordInput,
+.passwordInput[aria-invalid='true'] {
+  padding-right: 56px;
+}
+
+.toggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline-offset: -4px;
+}
+
+.hint,
+.error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.primary {
+  height: 48px;
+  margin-top: 4px; /* 20 px field gap + 4 = 24 px above the button */
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primary[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.forgot {
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.switch {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 46px;
+    line-height: 1;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+}

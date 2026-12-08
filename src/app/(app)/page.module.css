@@ -1,0 +1,84 @@
+.lead {
+  margin: 16px 0 0;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.logout {
+  margin-top: 32px;
+}
+
+.grid {
+  display: block;
+}
+
+.col {
+  min-width: 0;
+}
+
+/* Me at 1024 px and up: two columns (spec E2 §2.1). Boxes fill their column; the first in each aligns under the h1. */
+@media (min-width: 1024px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+    max-width: 1144px;
+  }
+
+  .grid .col > * {
+    max-width: none;
+  }
+
+  .grid .col > :first-child {
+    margin-top: 24px;
+  }
+}
+
+.button,
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0;
+}
+
+.button {
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: none;
+  color: var(--fg);
+  font: 500 15px var(--font-body);
+  cursor: pointer;
+}
+
+.link {
+  margin-top: 24px;
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+.errorActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .lead {
+    font-size: 16px;
+  }
+}
